@@ -110,8 +110,8 @@ function DuctileCompressionView({ state, status }: SideProps) {
       <ellipse cx="320" cy="211" rx={high ? 116 : 90} ry={high ? 64 : 48} className="yield" />
     </>}
     {high && <path d="M220 190 C270 158 370 260 420 228" className="collapseLine" />}
-    <text x="320" y="292" textAnchor="middle" className="caseLabel" fill={status.color}>{high ? 'local collapse / buckling tendency' : med ? 'barreling and wrinkle zone' : 'shortening under steady compression'}</text>
-    <text x="320" y="328" textAnchor="middle" className="muted">compression should look like squash/wrinkle, not tensile necking</text>
+    <text x="320" y="292" textAnchor="middle" className="caseLabel" fill={status.color}>{high ? 'local collapse / buckling instability' : med ? 'barreling and wall wrinkling' : 'axial shortening under compression'}</text>
+    <text x="320" y="328" textAnchor="middle" className="muted">compressive limit state: local buckling/wrinkling rather than necking</text>
   </SvgFrame>;
 }
 
@@ -163,8 +163,8 @@ function BrittleCompressionView({ state, status }: SideProps) {
       <path d="M252 181 L228 158 L214 188 M408 246 L446 266 L438 231" className="fragment" />
       <circle cx="320" cy="214" r="80" className="fractureFlash" />
     </>}
-    <text x="320" y="292" textAnchor="middle" className="caseLabel" fill={status.color}>{high ? 'crushing + diagonal splitting' : med ? 'splitting begins under compression' : 'little visible deformation'}</text>
-    <text x="320" y="328" textAnchor="middle" className="muted">brittle compression: crush/split, not tensile necking</text>
+    <text x="320" y="292" textAnchor="middle" className="caseLabel" fill={status.color}>{high ? 'crushing + diagonal shear splitting' : med ? 'splitting initiates under compression' : 'minimal compressive strain'}</text>
+    <text x="320" y="328" textAnchor="middle" className="muted">brittle compression: crushing/splitting rather than tensile necking</text>
   </SvgFrame>;
 }
 
@@ -184,17 +184,17 @@ function FatigueSideView({ state, status }: SideProps) {
   const ghostUp = `M82 ${214 - amp} C172 ${202 - amp}, 245 ${202 - amp}, 320 ${214 - amp} C412 ${226}, 502 ${226}, 570 ${216}`;
   const ghostDown = `M82 ${226 + amp} C172 ${238}, 245 ${238}, 320 ${226 + amp} C412 ${214 + amp}, 502 ${214 + amp}, 570 ${224 + amp}`;
   const modeText = !state.notchEnabled
-    ? 'smooth detail: no weld/notch hotspot – lower fatigue sensitivity'
+    ? 'smooth pipe detail: low stress concentration'
     : rangeRatio > 1 ? 'high Δσ: welded attachment toe is fatigue-critical'
-    : rangeRatio > 0.82 ? 'near S-N boundary: hotspot must be watched'
-    : 'low Δσ: hotspot shown, crack mechanism stays in local view';
+    : rangeRatio > 0.82 ? 'approaching S-N limit: inspect weld toe hotspot'
+    : 'low Δσ: crack propagation localized at weld toe';
   const hotspotLabel = state.notchEnabled ? 'weld toe / notch hotspot' : 'smooth pipe: lower concentration';
 
   return <SvgFrame label="Fatigue side view: ductile metallic pipe cyclic motion and welded attachment hotspot">
     <text x="320" y="50" textAnchor="middle" className="muted">ductile metallic pipe fatigue only: cyclic pipe motion creates Δσ at a welded attachment toe</text>
 
     <path d="M72 104 C122 78 178 78 228 104 C278 130 338 130 388 104 C438 78 510 78 568 104" className="fatigueWave" />
-    <text x="320" y="82" textAnchor="middle" className="muted">brittle behavior is concept text only; no brittle S-N graphics are shown</text>
+    <text x="320" y="82" textAnchor="middle" className="muted">brittle materials are governed by fracture mechanics (ΔK / KIC), not S-N fatigue</text>
 
     <path d={ghostUp} fill="none" stroke="rgba(85,184,255,.22)" strokeWidth="5" strokeLinecap="round" strokeDasharray="9 8" />
     <path d={ghostDown} fill="none" stroke="rgba(255,158,58,.18)" strokeWidth="5" strokeLinecap="round" strokeDasharray="9 8" />
@@ -224,9 +224,9 @@ function FatigueSideView({ state, status }: SideProps) {
     <text x="426" y="330" className="muted">cycle B</text>
 
     <path d="M298 206 C250 276 204 302 158 318" className="calloutLine" />
-    <g transform="translate(78 306)">
+    <g transform="translate(46 306)">
       <circle cx="0" cy="0" r="6" fill="#52f0df" /><text x="14" y="4" className="muted">1 cyclic displacement / vibration</text>
-      <circle cx="230" cy="0" r="6" fill="#ffd75b" /><text x="244" y="4" className="muted">2 stress raiser at weld toe</text>
+      <circle cx="206" cy="0" r="6" fill="#ffd75b" /><text x="220" y="4" className="muted">2 stress raiser at weld toe</text>
     </g>
     <text x="320" y="342" textAnchor="middle" className="caseLabel" fill={status.color}>{modeText}</text>
   </SvgFrame>;

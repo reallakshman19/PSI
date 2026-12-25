@@ -44,8 +44,8 @@ export function Interpretation({ state, status }: { state: LabState; status: Sta
         </div>)}
       </div>
 
-      <div className="bucket" style={{ borderColor: 'rgba(82,240,223,.28)' }}><b>Watch in the graphics</b><span className="copy">{readout.watch}</span></div>
-      <div className="bucket" style={{ borderColor: 'rgba(255,215,91,.28)' }}><b>Boundary</b><span className="copy">{readout.caution}</span></div>
+      <div className="bucket" style={{ borderColor: 'rgba(82,240,223,.28)' }}><b>Physical behavior</b><span className="copy">{readout.watch}</span></div>
+      <div className="bucket" style={{ borderColor: 'rgba(255,215,91,.28)' }}><b>Code & engineering scope</b><span className="copy">{readout.caution}</span></div>
     </div>
   </>;
 }
@@ -54,84 +54,84 @@ function staticReadout(state: LabState): Readout {
   const ductile = state.material === 'ductile';
   const tension = state.staticDemand === 'tension';
   const load = state.staticLoad;
-  const level = load < 45 ? 'Elastic teaching range' : load < 72 ? 'Transition / yield-sensitive range' : load < 93 ? 'Damage range' : 'Rupture range';
+  const level = load < 45 ? 'Linear-elastic regime' : load < 72 ? 'Yield-transition regime' : load < 93 ? 'Plastic / damage regime' : 'Rupture regime';
 
   if (ductile && tension) {
     return {
-      headline: load >= 93 ? 'Ductile rupture follows necking' : load >= 76 ? 'Ductile tensile necking follows plastic deformation' : load >= 45 ? 'Ductile tension is in plastic deformation range' : 'Ductile tension gives visible warning before rupture',
-      principle: 'For ductile static tension, read the sequence as elastic stretch → yield/plastic deformation → necking → rupture. The visual focus is staged deformation, not arrow direction.',
+      headline: load >= 93 ? 'Ductile rupture follows necking' : load >= 76 ? 'Localized necking follows plastic strain' : load >= 45 ? 'Ductile tension in plastic regime' : 'Ductile tension exhibits visible warning before rupture',
+      principle: 'For ductile static tension, progression follows elastic elongation → yielding / strain hardening → necking → ductile rupture.',
       items: [
-        { label: 'Demand', value: 'Static axial tension' },
-        { label: 'Material', value: 'Ductile metal' },
-        { label: 'Range', value: level },
-        { label: 'Failure mode', value: load >= 93 ? 'Rupture after necking' : load >= 76 ? 'Necking after plasticity' : load >= 45 ? 'Plastic deformation' : 'Elastic stretch' },
+        { label: 'Load mode', value: 'Static axial tension' },
+        { label: 'Material', value: 'Ductile metallic' },
+        { label: 'Regime', value: level },
+        { label: 'Failure mode', value: load >= 93 ? 'Rupture after necking' : load >= 76 ? 'Necking instability' : load >= 45 ? 'Plastic yielding' : 'Elastic elongation' },
       ],
       steps: [
-        { title: 'Elastic response', text: 'Strain follows stress and should recover when unloaded.' },
-        { title: 'Plastic deformation', text: 'After yield, permanent strain spreads along the specimen before the neck forms.' },
-        { title: 'Necking and rupture', text: 'At high demand plastic strain localizes, area reduces, and final separation occurs after the necking stage.' },
+        { title: 'Elastic response', text: 'Axial strain is proportional to stress (ε = σ/E) and recovers upon unloading.' },
+        { title: 'Plastic deformation', text: 'Above Sy, permanent plastic strain distributes along the gauge length prior to necking.' },
+        { title: 'Necking and rupture', text: 'At high demand, plastic strain localizes, cross-sectional area drops, and ductile separation follows.' },
       ],
-      watch: 'Side view separates broad plastic deformation, later necking, and final rupture to match the σ–ε curve sequence.',
-      caution: 'This is a teaching visualization. It is not an allowable-stress or code compliance check.',
+      watch: 'Side elevation tracks uniform plastic elongation, localized necking, and final separation consistent with the σ–ε curve.',
+      caution: 'Material behavior reference only; ASME B31.3 pressure design and sustained/displacement checks use tabulated allowable stresses.',
     };
   }
 
   if (ductile && !tension) {
     return {
-      headline: load >= 72 ? 'Ductile compression is governed by plastic instability' : 'Ductile compression should read as squash, not fracture opening',
-      principle: 'For static compression, the important behavior is shortening, barreling, ovalization, wrinkling, local buckling, or collapse.',
+      headline: load >= 72 ? 'Ductile compression governed by plastic instability' : 'Ductile compression governed by shortening and wall instability',
+      principle: 'Under static axial compression, pipe-wall limit states involve shortening, radial barreling, ovalization, wrinkling, and local buckling.',
       items: [
-        { label: 'Demand', value: 'Static axial compression' },
-        { label: 'Material', value: 'Ductile metal' },
-        { label: 'Range', value: level },
+        { label: 'Load mode', value: 'Static axial compression' },
+        { label: 'Material', value: 'Ductile metallic' },
+        { label: 'Regime', value: level },
         { label: 'Failure mode', value: load >= 72 ? 'Local buckling / collapse' : 'Yield / ovalization watch' },
       ],
       steps: [
-        { title: 'Shortening', text: 'The member shortens under compressive demand.' },
-        { title: 'Plastic squash', text: 'The wall may barrel, wrinkle, or ovalize after yielding.' },
-        { title: 'Instability', text: 'At high demand the limit state becomes local buckling or collapse, not tensile necking.' },
+        { title: 'Axial shortening', text: 'Pipe length contracts under compressive axial stress.' },
+        { title: 'Plastic squash', text: 'After yield, the wall can barrel, wrinkle, or ovalize.' },
+        { title: 'Local buckling', text: 'At high compressive demand, the governing limit state is local wall buckling or collapse rather than necking.' },
       ],
-      watch: 'Compression plates, barreling body, wrinkle lines, and ovalized pipe-wall cross-section.',
-      caution: 'Compression capacity also depends on geometry, slenderness, boundary conditions, and imperfections; this panel is conceptual only.',
+      watch: 'Axial shortening, barreling profile, wall wrinkling, and cross-sectional ovalization.',
+      caution: 'Compressive buckling capacity depends on D/t ratio, slenderness, end restraints, and geometric imperfections; qualitative screen only.',
     };
   }
 
   if (!ductile && tension) {
     return {
-      headline: load >= 72 ? 'Brittle tension is flaw-controlled fracture risk' : 'Brittle tension gives little deformation warning',
-      principle: 'For brittle static tension, the key idea is a crack or flaw opening under tensile stress. Do not interpret it as yielding and necking.',
+      headline: load >= 72 ? 'Brittle tension governed by flaw-controlled fracture' : 'Brittle tension exhibits minimal plastic warning',
+      principle: 'For low-ductility / brittle tension, failure initiates by crack propagation from a stress riser or flaw without significant yielding or necking.',
       items: [
-        { label: 'Demand', value: 'Static axial tension' },
+        { label: 'Load mode', value: 'Static axial tension' },
         { label: 'Material', value: 'Brittle / low ductility' },
-        { label: 'Range', value: level },
-        { label: 'Failure mode', value: state.flawEnabled || load >= 45 ? 'Flaw opening / fracture' : 'Elastic until critical flaw' },
+        { label: 'Regime', value: level },
+        { label: 'Failure mode', value: state.flawEnabled || load >= 45 ? 'Flaw propagation / brittle fracture' : 'Elastic until critical flaw' },
       ],
       steps: [
-        { title: 'Little plasticity', text: 'Visible strain may stay small even as stress rises.' },
-        { title: 'Flaw sensitivity', text: 'A notch, crack, or defect concentrates tensile stress.' },
-        { title: 'Sudden fracture', text: 'When the flaw becomes critical, separation can occur with little warning.' },
+        { title: 'Minimal plasticity', text: 'Macroscopic strain stays small as tensile stress increases.' },
+        { title: 'Flaw sensitivity', text: 'A notch, weld defect, or crack concentrates local tensile stress (K_I).' },
+        { title: 'Sudden fracture', text: 'Once stress intensity reaches fracture toughness (K_IC), rapid fracture occurs with little warning.' },
       ],
-      watch: 'Crack path through the pipe wall and fracture flash; no ductile yield band should be expected.',
-      caution: 'Brittle fracture is governed by flaw size, stress state, toughness, and environment. This is not an S-N fatigue model.',
+      watch: 'Through-wall crack propagation and sudden separation without a ductile yield band.',
+      caution: 'Brittle fracture is governed by flaw size, triaxiality, toughness, and minimum design metal temperature (MDMT); not an S-N fatigue model.',
     };
   }
 
   return {
-    headline: load >= 72 ? 'Brittle compression shows crushing and splitting' : 'Brittle compression is shown as crush/split tendency',
-    principle: 'Brittle compression should not be drawn like tensile crack opening or ductile necking. The concept is crushing, shear splitting, or diagonal fracture.',
+    headline: load >= 72 ? 'Brittle compression governed by crushing and splitting' : 'Brittle compression develops localized crushing and splitting',
+    principle: 'Brittle materials in compression fail by local crushing, axial splitting, or diagonal shear planes rather than tensile crack opening or necking.',
     items: [
-      { label: 'Demand', value: 'Static axial compression' },
+      { label: 'Load mode', value: 'Static axial compression' },
       { label: 'Material', value: 'Brittle / low ductility' },
-      { label: 'Range', value: level },
-      { label: 'Failure mode', value: load >= 72 ? 'Crush / diagonal split' : 'Compression damage watch' },
+      { label: 'Regime', value: level },
+      { label: 'Failure mode', value: load >= 72 ? 'Crushing / diagonal split' : 'Compressive damage watch' },
     ],
     steps: [
-      { title: 'Compression demand', text: 'The member is pushed into a shorter state.' },
-      { title: 'Crush zone', text: 'Local crushing or splitting starts before a ductile-looking neck appears.' },
-      { title: 'Break-up', text: 'At high demand diagonal split planes or fragments dominate the visual.' },
+      { title: 'Compressive loading', text: 'The section undergoes uniform compressive shortening.' },
+      { title: 'Crushing initiation', text: 'Local crushing and micro-splitting develop prior to any plastic necking.' },
+      { title: 'Shear / split fracture', text: 'At high compressive stress, diagonal shear planes and spalling dominate failure.' },
     ],
-    watch: 'Crush halo, diagonal cracks, fragments, and compressed pipe-wall sector.',
-    caution: 'Actual brittle compression strength depends strongly on confinement, geometry, flaws, and support condition.',
+    watch: 'Crush zone, diagonal shear cracks, spalling, and compressed pipe-wall sector.',
+    caution: 'Actual brittle compressive resistance depends on lateral confinement, D/t geometry, defects, and boundary supports.',
   };
 }
 
@@ -139,23 +139,23 @@ function fatigueReadout(state: LabState): Readout {
   const logN = logCycles(state.fatigueCyclesSlider);
   const boundary = fatigueBoundaryPercent(logN, state.notchEnabled);
   const ratio = fatigueDemandRatio(state);
-  const verdict = ratio > 1 ? 'Above detail boundary' : ratio > 0.82 ? 'Near detail boundary' : 'Below detail boundary';
+  const verdict = ratio > 1 ? 'Exceeds SCF-adjusted limit' : ratio > 0.82 ? 'Near SCF-adjusted limit' : 'Within SCF-adjusted limit';
 
   return {
-    headline: ratio > 1 ? 'Fatigue demand exceeds the detail-adjusted teaching boundary' : ratio > 0.82 ? 'Fatigue hotspot is close to the teaching boundary' : 'Fatigue demand is below the teaching boundary',
-    principle: 'Metal fatigue is driven by repeated stress range Δσ, cycle count N, and local detail quality. A weld toe, branch, support attachment, or notch can govern even when global pipe stress looks modest.',
+    headline: ratio > 1 ? 'Cyclic demand exceeds detail-adjusted S-N limit' : ratio > 0.82 ? 'Cyclic hotspot approaches detail-adjusted S-N limit' : 'Cyclic demand within detail-adjusted S-N limit',
+    principle: 'Metallic fatigue is governed by alternating stress range Δσ, cycle count N, and local stress concentration (SIF/SCF). A weld toe, branch, or trunnion can govern even when nominal pipe stress is low.',
     items: [
-      { label: 'Demand', value: `Repeated Δσ = ${state.fatigueStressRange}%` },
+      { label: 'Stress range', value: `Repeated Δσ = ${state.fatigueStressRange}%` },
       { label: 'Cycles', value: `${cycleLabel(state.fatigueCyclesSlider)} cycles` },
-      { label: 'Boundary', value: `${verdict} · ${boundary.toFixed(0)}%` },
-      { label: 'Detail', value: state.notchEnabled ? 'Weld/notch factor active' : 'Smooth detail teaching view' },
+      { label: 'Screening limit', value: `${verdict} · ${boundary.toFixed(0)}%` },
+      { label: 'Local detail', value: state.notchEnabled ? 'Weld/notch SCF active' : 'Smooth parent pipe' },
     ],
     steps: [
-      { title: 'Classify the cycle source', text: 'Thermal startup/shutdown, pressure pulsation, vibration, slugging, relief loads, and support movement are different fatigue stories.' },
-      { title: 'Find the hotspot', text: 'Weld toes, small-bore branches, socket welds, shoes, clamps, trunnions, and corrosion pits amplify local stress range.' },
-      { title: 'Escalate if cracked or vibrating', text: 'Once a real crack exists, move from S-N teaching logic to inspection, ΔK/fracture mechanics, or owner/vendor fatigue procedure.' },
+      { title: 'Identify the cyclic source', text: 'Thermal cycling (startup/shutdown), pressure pulsation, flow-induced vibration, slugging, relief loads, and support travel represent distinct fatigue mechanisms.' },
+      { title: 'Locate stress raisers', text: 'Weld toes, small-bore branches, socket welds, shoes, clamps, trunnions, and corrosion pits amplify local Δσ.' },
+      { title: 'Escalate active cracks or vibration', text: 'Where cracks or high-frequency vibration exist, transition from S-N screening to NDE inspection, ΔK fracture mechanics, or project vibration/fatigue criteria.' },
     ],
-    watch: 'Side view locates the cyclic hotspot; local view shows initiation, stable crack growth, beach marks, and final fracture cue.',
-    caution: 'This S-N plot is a screening visual. B31.3 routing still requires licensed-edition checks, owner severe-cyclic criteria, vibration acceptance, and project fatigue rules.',
+    watch: 'Side elevation highlights the cyclic attachment hotspot; wall section illustrates crack initiation, stable growth, beach marks, and final ligament fracture.',
+    caution: 'Qualitative S-N screen only. ASME B31.3 evaluation requires licensed-edition stress range checks, severe-cyclic criteria, vibration limits, and project fatigue rules.',
   };
 }

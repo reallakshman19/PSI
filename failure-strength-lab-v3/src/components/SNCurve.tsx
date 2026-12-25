@@ -18,7 +18,7 @@ export function SNCurve({ state, status }: { state: LabState; status: Status }) 
   const allow = clamp(fatigueBoundaryPercent(logN, state.notchEnabled), 10, 92);
   const yAllow = y0 - (allow / 100) * h;
   const ratio = stressRange / Math.max(allow, 1);
-  const pointLabel = ratio > 1 ? 'above detail boundary' : ratio > 0.82 ? 'near detail boundary' : 'below detail boundary';
+  const pointLabel = ratio > 1 ? 'exceeds SCF limit' : ratio > 0.82 ? 'near SCF limit' : 'within SCF limit';
   const currentLabelX = Math.min(Math.max(x + 26, 140), 312);
   const currentLabelY = Math.max(y - 38, 42);
   const pointLabelY = Math.min(Math.max(y + 30, yAllow + 34), 224);
@@ -86,7 +86,7 @@ export function SNCurve({ state, status }: { state: LabState; status: Status }) 
     <text x={Math.min(x + 22, 336)} y={pointLabelY} className="muted">{pointLabel}</text>
 
     <text x="235" y="276" textAnchor="middle" className="muted">
-      current: Δσ {stressRange}% at N ≈ {cycleLabel(state.fatigueCyclesSlider)}; detail boundary ≈ {allow.toFixed(0)}%{state.notchEnabled ? ` (base ${baseAllow.toFixed(0)}%)` : ''}
+      current: Δσ {stressRange}% at N ≈ {cycleLabel(state.fatigueCyclesSlider)}; SCF limit ≈ {allow.toFixed(0)}%{state.notchEnabled ? ` (base ${baseAllow.toFixed(0)}%)` : ''}
     </text>
   </svg>;
 }

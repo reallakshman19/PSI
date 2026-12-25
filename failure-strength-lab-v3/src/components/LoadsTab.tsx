@@ -25,12 +25,12 @@ const LOAD_META: Record<LoadCategory, LoadMeta> = {
     color: COLORS.orange,
     behavior: 'force-controlled',
     category: 'primary / sustained',
-    route: 'Sustained stress route',
-    concern: 'support reaction, span bending, sag, and longitudinal sustained stress',
-    examples: 'pipe self-weight, contents, insulation, valves, strainers, inline items',
-    componentRoute: 'Weight mainly becomes vertical reactions and longitudinal bending stress; it is not self-relieving thermal strain.',
-    b313Map: 'Route weight-origin longitudinal force/bending to the sustained family, commonly 302.3.5 context, with support design routed to 321 / project criteria.',
-    reportBoundary: 'Check support model, span basis, sustained load case, hot/cold support status, and Client allowable criteria before reporting acceptance.',
+    route: 'Sustained stress category (SL)',
+    concern: 'support reactions, span bending, sag, and sustained longitudinal stress',
+    examples: 'pipe self-weight, fluid contents, insulation, valves, strainers, inline components',
+    componentRoute: 'Dead weight produces sustained vertical support reactions and primary bending stress; it is non-self-limiting.',
+    b313Map: 'Evaluate sustained longitudinal stress under ASME B31.3 para. 302.3.5 and pipe support spans/loads under para. 321 and project support standards.',
+    reportBoundary: 'Verify support model, span limits, fluid/hydrotest weight cases, spring hot/cold settings, and allowable sustained stress (Sh).',
   },
   pressure: {
     label: 'Pressure',
@@ -38,51 +38,51 @@ const LOAD_META: Record<LoadCategory, LoadMeta> = {
     color: COLORS.blue,
     behavior: 'force-controlled',
     category: 'primary / sustained',
-    route: 'Pressure design + sustained route',
-    concern: 'pressure containment, hoop stress, longitudinal membrane, and pressure thrust',
-    examples: 'design pressure, operating pressure, test pressure, closed-end thrust',
-    componentRoute: 'Pressure first creates pipe-wall containment demand: hoop/circumferential stress and pressure-related longitudinal effects.',
-    b313Map: 'Route pressure-boundary adequacy to the 304 family; then treat pressure-related longitudinal/end-force effects in the relevant sustained or operating cases.',
-    reportBoundary: 'Do not replace pressure-design thickness/rating/material checks with a generic load-slider stress result.',
+    route: 'Pressure design + sustained SL',
+    concern: 'wall containment, hoop stress (σθ), longitudinal membrane stress, and thrust',
+    examples: 'design pressure, operating pressure, hydrotest pressure, unrestrained blind-end thrust',
+    componentRoute: 'Internal pressure governs wall-thickness sizing via hoop stress and contributes longitudinal pressure tension in sustained load cases.',
+    b313Map: 'Size pressure-containing wall thickness under ASME B31.3 para. 304 and include pressure axial membrane effects in sustained and operating cases.',
+    reportBoundary: 'Verify required wall thickness, mill tolerance, corrosion allowance, flange pressure-temperature rating, and material allowable stress.',
   },
   event: {
     label: 'Event / dynamic',
-    short: 'short event',
+    short: 'occasional load',
     color: COLORS.yellow,
     behavior: 'force-controlled',
     category: 'primary / occasional',
-    route: 'Occasional stress route',
-    concern: 'short-duration force demand, support reaction, and dynamic amplification',
-    examples: 'wind, seismic, relief thrust, water hammer, slug force, blast/event load',
-    componentRoute: 'Event loads are force inputs with direction, duration, and restraint path. Guides, stops, anchors, and snubbers do not mean the same thing.',
-    b313Map: 'Route force-type short events to the occasional family, commonly 302.3.6 context, using project load-combination and dynamic criteria.',
-    reportBoundary: 'Confirm event definition, dynamic factor, restraint function, support gaps/contact, and Client occasional criteria before acceptance.',
+    route: 'Occasional stress category (SOL)',
+    concern: 'transient force demand, restraint reaction path, and dynamic amplification',
+    examples: 'wind, seismic, PSV/relief thrust, water hammer, slugging, surge loads',
+    componentRoute: 'Occasional loads are force inputs with defined direction, duration, and dynamic load factor; guide, stop, anchor, and snubber behavior differ markedly.',
+    b313Map: 'Evaluate occasional stresses under ASME B31.3 para. 302.3.6 using project wind/seismic combinations and dynamic amplification factors.',
+    reportBoundary: 'Confirm event load combinations, dynamic load factors (DLF), restraint gaps/stiffness, and occasional stress allowable (k·Sh).',
   },
   thermal: {
     label: 'Thermal ΔT',
-    short: 'free thermal growth',
+    short: 'thermal expansion',
     color: COLORS.cyan,
     behavior: 'displacement-controlled',
     category: 'secondary / expansion',
-    route: 'Expansion stress range route',
-    concern: 'cold-to-hot displacement range, flexibility, reactions, and cycle tolerance',
-    examples: 'temperature rise/fall, startup/shutdown, operating temperature range',
-    componentRoute: 'Thermal expansion is movement first. Free ΔL becomes stress/reaction only when boundary conditions restrain it.',
-    b313Map: 'Route restrained thermal movement to flexibility and displacement stress-range logic, mainly the 319 family with 302.3.5 displacement-stress context.',
-    reportBoundary: 'Check cold/hot cases, range pair, support gaps, friction, nozzle loads, and Client flexibility criteria before reporting.',
+    route: 'Displacement stress range (SE)',
+    concern: 'cold-to-hot thermal growth, system flexibility, nozzle loads, and fatigue life',
+    examples: 'operating temperature rise/drop, startup/shutdown cycles, design ΔT range',
+    componentRoute: 'Thermal expansion is self-limiting displacement first; free ΔL generates stress and reaction only where anchors, guides, or equipment restrain growth.',
+    b313Map: 'Evaluate thermal flexibility and expansion stress range (SE) under ASME B31.3 para. 319 and para. 302.3.5 displacement stress limits (SA).',
+    reportBoundary: 'Check full thermal range pairs, friction, restraint gaps, support lift-off, and vendor equipment nozzle load limits (API/NEMA/WRC).',
   },
   settlement: {
     label: 'Settlement',
-    short: 'support / terminal movement',
+    short: 'support / terminal displacement',
     color: COLORS.purple,
     behavior: 'displacement-controlled',
     category: 'secondary / imposed displacement',
-    route: 'Imposed displacement / flexibility route',
-    concern: 'compatibility bending, nozzle/support load, and displacement stress',
-    examples: 'support settlement, tank/nozzle growth, anchor drift, structure movement',
-    componentRoute: 'Settlement moves a boundary; the pipe develops stress because it must remain geometrically compatible with the new support/nozzle position.',
-    b313Map: 'Route imposed support/equipment movement through 301.8 / 319-style flexibility logic plus support, nozzle, and Client movement criteria.',
-    reportBoundary: 'Classify one-time versus repeated movement and verify support/nozzle limits before treating the result as acceptable.',
+    route: 'Imposed displacement / flexibility',
+    concern: 'compatibility bending, anchor/nozzle reaction, and local strain demand',
+    examples: 'foundation/support settlement, tank nozzle radial/vertical growth, structural drift',
+    componentRoute: 'Imposed boundary displacement forces the piping to conform geometrically, inducing bending moments and local equipment reactions.',
+    b313Map: 'Evaluate imposed support or terminal displacements under ASME B31.3 para. 301.8 and para. 319 flexibility and displacement stress-range criteria.',
+    reportBoundary: 'Distinguish single-occurrence settlement from cyclic movement and verify equipment nozzle and support load limits.',
   },
 };
 
@@ -100,8 +100,8 @@ function activeMeta(state: LoadsState) {
 
 function loadScaleLabel(state: LoadsState) {
   return state.activeLoad === 'thermal'
-    ? `ΔT slider = ${tempLabel(state.thermalDelta)}`
-    : `load slider = ${pct(state.intensity)}`;
+    ? `ΔT = ${tempLabel(state.thermalDelta)}`
+    : `load level = ${pct(state.intensity)}`;
 }
 
 function activeSliderValue(state: LoadsState) {
@@ -109,27 +109,27 @@ function activeSliderValue(state: LoadsState) {
 }
 
 function applicabilityText(load: LoadCategory) {
-  if (load === 'weight') return 'Applicability: sustained / always present';
-  if (load === 'pressure') return 'Applicability: pressure boundary plus sustained pressure case';
-  if (load === 'event') return 'Applicability: occasional / short event';
-  if (load === 'thermal') return 'Applicability: expansion range; cyclic if repeated operation';
-  return 'Applicability: imposed support/equipment movement; one-time or repeated by case definition';
+  if (load === 'weight') return 'Load duration: continuous / sustained';
+  if (load === 'pressure') return 'Load duration: continuous pressure boundary & sustained case';
+  if (load === 'event') return 'Load duration: short-term / occasional event';
+  if (load === 'thermal') return 'Load duration: thermal displacement range (cyclic if repeated)';
+  return 'Load duration: imposed support/equipment movement (one-time or cyclic)';
 }
 
 function routeFamilyText(load: LoadCategory) {
-  if (load === 'weight') return '302.3.5 sustained family + 321 support context';
-  if (load === 'pressure') return '304 pressure design family + sustained pressure effects';
-  if (load === 'event') return '302.3.6 occasional family + project dynamic criteria';
-  if (load === 'thermal') return '319 flexibility + displacement stress-range context';
-  return '301.8 / 319 movement-flexibility context + support/nozzle criteria';
+  if (load === 'weight') return 'B31.3 para. 302.3.5 (SL) + para. 321 supports';
+  if (load === 'pressure') return 'B31.3 para. 304 wall design + sustained axial pressure';
+  if (load === 'event') return 'B31.3 para. 302.3.6 occasional + dynamic criteria';
+  if (load === 'thermal') return 'B31.3 para. 319 flexibility + para. 302.3.5 SE range';
+  return 'B31.3 para. 301.8 / 319 displacement + nozzle/support limits';
 }
 
 function governingQuestion(load: LoadCategory) {
-  if (load === 'weight') return 'Can the pipe/support system continuously carry the force path?';
-  if (load === 'pressure') return 'Is pressure containment and pressure-related longitudinal response routed correctly?';
-  if (load === 'event') return 'Is the event direction, duration, restraint path, and combination basis defined?';
-  if (load === 'thermal') return 'Where does free growth go, and which restraints convert it into stress range/reaction?';
-  return 'Which boundary moved, how often, and which local equipment/support limits govern?';
+  if (load === 'weight') return 'Can pipe wall and support spans continuously carry the sustained gravity path?';
+  if (load === 'pressure') return 'Are wall thickness (para. 304) and longitudinal pressure effects properly accounted for?';
+  if (load === 'event') return 'Are load direction, DLF, restraint stiffness/gaps, and occasional load combinations defined?';
+  if (load === 'thermal') return 'Where is thermal growth absorbed, and which restraints convert ΔL into SE and nozzle loads?';
+  return 'Which boundary displaced, is it single-event or cyclic, and what equipment/support limits govern?';
 }
 
 export function eventRestraintLabel(value: LoadsState['restraint']) {
@@ -140,16 +140,16 @@ export function eventRestraintLabel(value: LoadsState['restraint']) {
 
 function contextControlText(state: LoadsState) {
   if (state.activeLoad === 'thermal') {
-    if (state.restraint === 'free') return 'thermal condition = left anchor reference; right end expands freely';
-    if (state.restraint === 'guided') return 'thermal condition = left anchor + side guide; axial growth remains free';
-    return 'thermal condition = left and right anchors block axial growth and create reactions';
+    if (state.restraint === 'free') return 'restraint = left anchor datum; right end expands freely';
+    if (state.restraint === 'guided') return 'restraint = left anchor + lateral guide; axial expansion unrestrained';
+    return 'restraint = double-anchored; axial thermal growth blocked';
   }
   if (state.activeLoad === 'event') {
-    if (state.restraint === 'free') return 'event condition = left anchor only; right side unrestrained laterally';
-    if (state.restraint === 'guided') return 'event condition = left anchor + right lateral guide gap/contact';
-    return 'event condition = left anchor + right rigid lateral stop/strut';
+    if (state.restraint === 'free') return 'restraint = left anchor only; right end laterally free';
+    if (state.restraint === 'guided') return 'restraint = left anchor + right lateral guide (with gap)';
+    return 'restraint = left anchor + right rigid lateral stop';
   }
-  return 'no duration/restraint knob for this load source';
+  return 'fixed load classification for this driver';
 }
 
 function ArrowDefs() {
@@ -247,7 +247,7 @@ export function LoadsSideSvg({ state }: { state: LoadsState }) {
         <path d={`M${rightX} ${pipeY + 6} H${rightX + thermalGrowth}`} stroke="rgba(82,240,223,.42)" strokeWidth="4" strokeDasharray="8 7" markerEnd="url(#loadArrowCyan)" />
         <circle cx={leftX} cy={pipeY + 6} r="7" fill={COLORS.orange} />
         <circle cx={rightX} cy={pipeY + 6} r="7" fill={COLORS.orange} />
-        <text x={rightX + thermalGrowth / 2} y={pipeY - 4} textAnchor="middle" fill={COLORS.cyan} fontSize="12" fontWeight="900">ghost free ΔL blocked between anchors</text>
+        <text x={Math.min(rightX + thermalGrowth / 2, 515)} y={pipeY - 4} textAnchor="middle" fill={COLORS.cyan} fontSize="12" fontWeight="900">free ΔL blocked between anchors</text>
       </>}
 
       {guided && <>
@@ -263,10 +263,10 @@ export function LoadsSideSvg({ state }: { state: LoadsState }) {
         <path d={`M${leftX + 84} ${pipeY + 6} H${leftX - thermalReaction}`} stroke={COLORS.orange} strokeWidth="6.2" markerEnd="url(#loadArrowOrange)" />
         <path d={`M${rightX - 84} ${pipeY + 6} H${rightX + thermalReaction}`} stroke={COLORS.orange} strokeWidth="6.2" markerEnd="url(#loadArrowOrange)" />
         <path d={`M${leftX + 6} ${pipeY - 54} L${leftX + 56} ${pipeY + 58} M${rightX + 24} ${pipeY - 54} L${rightX - 30} ${pipeY + 58}`} stroke="rgba(255,158,58,.70)" strokeWidth="3.6" strokeLinecap="round" />
-        <text x="320" y="278" textAnchor="middle" fill={COLORS.orange} fontSize="12" fontWeight="900">ARRESTED: both anchors oppose the blocked axial thermal growth</text>
+        <text x="320" y="278" textAnchor="middle" fill={COLORS.orange} fontSize="12" fontWeight="900">RESTRAINED: both anchors block axial thermal growth</text>
       </>}
 
-      {state.restraint === 'free' && <text x="320" y="278" textAnchor="middle" className="muted">unrestrained right end: ΔT slider changes free extension; no axial thermal reaction</text>}
+      {state.restraint === 'free' && <text x="320" y="278" textAnchor="middle" className="muted">unrestrained right end: ΔT produces free axial growth with zero axial thermal reaction</text>}
     </>}
 
     {!thermalMode && <>
@@ -299,12 +299,12 @@ export function LoadsSideSvg({ state }: { state: LoadsState }) {
 
     {eventMode && <>
       <path d={`M${leftX - 4} ${pipeY + 40} C194 ${pipeY + 46 + eventMidBow * .30}, 350 ${pipeY + 42 + eventMidBow}, ${rightX + 44} ${pipeY + eventTipDrop + 28}`} stroke={COLORS.yellow} strokeWidth={2.4 + level * 0.025} fill="none" strokeDasharray="8 7" />
-      {[150, 300, 450].map((x, i) => <path key={x} d={`M${x} ${pipeY - 102 - i * 8} V${pipeY - 102 + eventArrow}`} stroke={COLORS.yellow} strokeWidth={3 + level * 0.026} markerEnd="url(#loadArrowYellow)" />)}
+      {[150, 300, 450].map((x, i) => <path key={x} d={`M${x} ${pipeY - 86 - i * 4} V${pipeY - 86 + eventArrow * 0.78}`} stroke={COLORS.yellow} strokeWidth={3 + level * 0.026} markerEnd="url(#loadArrowYellow)" />)}
       <circle cx="320" cy={pipeY + Math.min(30, eventMidBow * .55)} r={12 + level * 0.18} fill="none" stroke="rgba(255,215,91,.34)" strokeWidth="3" strokeDasharray="6 7" />
-      <text x="320" y="94" textAnchor="middle" className="label" fill={COLORS.yellow}>event load is lateral; left side is always anchored</text>
+      <text x="320" y="84" textAnchor="middle" className="label" fill={COLORS.yellow}>event load is lateral; left side is always anchored</text>
 
       <path d={`M${leftX - 38} ${pipeY + 92} V${pipeY + 18 - eventLeftReaction * .30}`} stroke={COLORS.orange} strokeWidth={state.restraint === 'free' ? 5.6 : guided ? 4.5 : 3.8} markerEnd="url(#loadArrowOrange)" />
-      <text x={leftX + 34} y={pipeY + 98} fill={COLORS.orange} fontSize="10" fontWeight="900">left anchor reaction</text>
+      <text x={leftX + 34} y={pipeY + 56} fill={COLORS.orange} fontSize="10" fontWeight="900">left anchor reaction</text>
 
       {guided && <>
         <rect x={rightX - 58} y={pipeY + guideGap + 20} width="116" height="16" rx="5" fill="rgba(82,240,223,.08)" stroke="rgba(82,240,223,.72)" />
@@ -317,7 +317,7 @@ export function LoadsSideSvg({ state }: { state: LoadsState }) {
           <path d={`M${rightX} ${pipeY + guideGap + 88} V${pipeY + guideGap + 20 - guidedReaction}`} stroke={COLORS.cyan} strokeWidth="3.6" markerEnd="url(#loadArrowCyan)" />
           <text x="320" y="262" textAnchor="middle" className="muted">after gap closure: right guide reaction shares load with left anchor</text>
         </> : <text x="320" y="262" textAnchor="middle" className="muted">gap open: right end travels laterally; left anchor carries event reaction</text>}
-        <text x="320" y="286" textAnchor="middle" className="muted">GUIDED: left anchor fixed; right guide reaction is lateral/perpendicular after contact</text>
+        <text x="320" y="336" textAnchor="middle" className="muted">GUIDED: left anchor fixed; right guide reaction is lateral/perpendicular after contact</text>
       </>}
 
       {restrained && <>
@@ -327,10 +327,10 @@ export function LoadsSideSvg({ state }: { state: LoadsState }) {
         <circle cx={rightX - 12} cy={pipeY + 32} r="7" fill={COLORS.orange} />
         <circle cx={rightX + 12} cy={pipeY + 32} r="7" fill={COLORS.orange} />
         <path d={`M${rightX} ${pipeY + 126} V${pipeY + 32 - arrestedReaction * .38}`} stroke={COLORS.orange} strokeWidth="6.8" markerEnd="url(#loadArrowOrange)" />
-        <text x="320" y="286" textAnchor="middle" className="muted">ARRESTED: right rigid stop takes dominant lateral reaction; left anchor still reacts</text>
+        <text x="320" y="336" textAnchor="middle" className="muted">ARRESTED: right rigid stop takes dominant lateral reaction; left anchor still reacts</text>
       </>}
 
-      {state.restraint === 'free' && <text x="320" y="286" textAnchor="middle" className="muted">UNRESTRAINED: right side has no lateral stop; left anchor reaction and displacement are largest</text>}
+      {state.restraint === 'free' && <text x="320" y="336" textAnchor="middle" className="muted">UNRESTRAINED: right side has no lateral stop; left anchor reaction and displacement are largest</text>}
       <text x="320" y="308" textAnchor="middle" className="caseLabel" fill={COLORS.yellow}>left anchored lateral event {pct(level)} · {eventRestraintLabel(state.restraint)}</text>
     </>}
 
@@ -372,20 +372,20 @@ export function LoadsClassificationMap({ state }: { state: LoadsState }) {
 
   return <div className="interp stress-readout">
     <span className="badge" style={{ color: meta.color }}>classification map</span>
-    <h3 className="result-title">Source → behavior → route</h3>
+    <h3 className="result-title">Driver → behavior → B31.3 category</h3>
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
       <div className="bucket" style={{ borderColor: 'rgba(255,158,58,.28)' }}>
         <b>FORCE-CONTROLLED</b>
-        <span className="copy">Pressure, sustained, or occasional route</span>
+        <span className="copy">Pressure, sustained, or occasional check</span>
         <div style={{ display: 'grid', gap: 8, marginTop: 10 }}>{forceLoads.map(row)}</div>
       </div>
       <div className="bucket" style={{ borderColor: 'rgba(82,240,223,.28)' }}>
         <b>DISPLACEMENT-CONTROLLED</b>
-        <span className="copy">Movement/flexibility route</span>
+        <span className="copy">Flexibility / expansion stress range</span>
         <div style={{ display: 'grid', gap: 8, marginTop: 10 }}>{displacementLoads.map(row)}</div>
       </div>
     </div>
-    <p className="fb">Active: {meta.label} → {meta.behavior}. Question: {governingQuestion(state.activeLoad)}</p>
+    <p className="fb">Active: {meta.label} ({meta.behavior}). Key check: {governingQuestion(state.activeLoad)}</p>
   </div>;
 }
 
@@ -393,41 +393,41 @@ export function LoadsReadout({ state }: { state: LoadsState }) {
   const meta = activeMeta(state);
   const isThermal = state.activeLoad === 'thermal';
   return <div className="interp stress-readout">
-    <span className="badge" style={{ color: meta.color }}>stress route</span>
-    <h3 className="result-title">Selected: {meta.label}</h3>
+    <span className="badge" style={{ color: meta.color }}>B31.3 classification</span>
+    <h3 className="result-title">Selected driver: {meta.label}</h3>
     <p className="copy">{meta.examples}</p>
     <div className="table">
-      <div><span>Source</span><b>{meta.short}</b></div>
-      <div><span>Load type</span><b>{meta.behavior}</b></div>
-      <div><span>Category</span><b>{meta.category}</b></div>
-      <div><span>Applicability</span><b>{applicabilityText(state.activeLoad).replace('Applicability: ', '')}</b></div>
-      <div><span>Route family</span><b>{routeFamilyText(state.activeLoad)}</b></div>
-      <div><span>Main concern</span><b>{meta.concern}</b></div>
-      <div><span>{isThermal ? 'ΔT scale' : 'Intensity'}</span><b>{isThermal ? tempLabel(state.thermalDelta) : pct(state.intensity)}</b></div>
-      {(state.activeLoad === 'thermal' || state.activeLoad === 'event') && <div><span>Context control</span><b>{contextControlText(state)}</b></div>}
+      <div><span>Physical driver</span><b>{meta.short}</b></div>
+      <div><span>Load behavior</span><b>{meta.behavior}</b></div>
+      <div><span>Stress category</span><b>{meta.category}</b></div>
+      <div><span>Duration basis</span><b>{applicabilityText(state.activeLoad).replace('Load duration: ', '')}</b></div>
+      <div><span>B31.3 clause</span><b>{routeFamilyText(state.activeLoad)}</b></div>
+      <div><span>Primary concern</span><b>{meta.concern}</b></div>
+      <div><span>{isThermal ? 'ΔT range' : 'Load level'}</span><b>{isThermal ? tempLabel(state.thermalDelta) : pct(state.intensity)}</b></div>
+      {(state.activeLoad === 'thermal' || state.activeLoad === 'event') && <div><span>Boundary condition</span><b>{contextControlText(state)}</b></div>}
     </div>
-    <div className="bucket" style={{ borderColor: `${meta.color}66` }}><b>Component route</b><span className="copy">{meta.componentRoute}</span></div>
-    <div className="bucket" style={{ borderColor: `${meta.color}66` }}><b>B31.3 map</b><span className="copy">{meta.b313Map}</span></div>
-    <div className="bucket" style={{ borderColor: 'rgba(255,215,91,.42)' }}><b>Reporting boundary</b><span className="copy">Use relevant code edition and Client criteria before evaluating/reporting any load-derived stress components. {meta.reportBoundary}</span></div>
+    <div className="bucket" style={{ borderColor: `${meta.color}66` }}><b>Structural response</b><span className="copy">{meta.componentRoute}</span></div>
+    <div className="bucket" style={{ borderColor: `${meta.color}66` }}><b>ASME B31.3 basis</b><span className="copy">{meta.b313Map}</span></div>
+    <div className="bucket" style={{ borderColor: 'rgba(255,215,91,.42)' }}><b>Project design basis</b><span className="copy">Verify governing code edition, project stress specification, and equipment allowables. {meta.reportBoundary}</span></div>
   </div>;
 }
 
 export function LoadsMistakePanel({ state }: { state: LoadsState }) {
   const meta = activeMeta(state);
   return <div className="interp stress-readout">
-    <span className="badge" style={{ color: meta.color }}>concept boundary</span>
-    <h3 className="result-title">Classify before calculation</h3>
-    <div className="card correct"><strong>Concept</strong><span>{governingQuestion(state.activeLoad)}</span></div>
-    <div className="card correct"><strong>Piping</strong><span>{meta.componentRoute}</span></div>
-    <div className="card correct"><strong>B31.3 map</strong><span>{meta.b313Map}</span></div>
-    {state.activeLoad === 'event' && <div className="card correct"><strong>Restraint caution</strong><span>Guide, line stop, snubber, and anchor are different boundary functions. Model the actual event direction, gap/contact, and reaction path before judging the stress case.</span></div>}
-    {state.activeLoad === 'thermal' && <div className="card correct"><strong>Thermal caution</strong><span>A guide should not be treated as an anchor. Free axial growth, guided lateral control, and fully blocked thermal growth create different reactions.</span></div>}
+    <span className="badge" style={{ color: meta.color }}>code basis</span>
+    <h3 className="result-title">Classify load driver before evaluation</h3>
+    <div className="card correct"><strong>Governing question</strong><span>{governingQuestion(state.activeLoad)}</span></div>
+    <div className="card correct"><strong>Piping response</strong><span>{meta.componentRoute}</span></div>
+    <div className="card correct"><strong>ASME B31.3 basis</strong><span>{meta.b313Map}</span></div>
+    {state.activeLoad === 'event' && <div className="card correct"><strong>Restraint modeling note</strong><span>Guide, line stop, snubber, and anchor perform distinct restraint functions. Model true event vector, support gap, and reaction stiffness before code verification.</span></div>}
+    {state.activeLoad === 'thermal' && <div className="card correct"><strong>Thermal restraint note</strong><span>A lateral guide allows axial thermal expansion; a line stop or anchor blocks it. Mismodeling a guide as an anchor artificially inflates expansion stress and nozzle loads.</span></div>}
     <div className="table">
-      <div><span>Applicability</span><b>{applicabilityText(state.activeLoad).replace('Applicability: ', '')}</b></div>
-      {(state.activeLoad === 'thermal' || state.activeLoad === 'event') && <div><span>Responsive context</span><b>{contextControlText(state)}</b></div>}
-      <div><span>Route family</span><b>{routeFamilyText(state.activeLoad)}</b></div>
+      <div><span>Duration basis</span><b>{applicabilityText(state.activeLoad).replace('Load duration: ', '')}</b></div>
+      {(state.activeLoad === 'thermal' || state.activeLoad === 'event') && <div><span>Boundary condition</span><b>{contextControlText(state)}</b></div>}
+      <div><span>B31.3 clause</span><b>{routeFamilyText(state.activeLoad)}</b></div>
     </div>
-    <p className="fb">Correct sequence: physical source → force/displacement behavior → route family → equation/check → Client reporting criteria.</p>
+    <p className="fb">Engineering workflow: physical driver → force vs. displacement behavior → B31.3 category → code check → nozzle/support verification.</p>
   </div>;
 }
 

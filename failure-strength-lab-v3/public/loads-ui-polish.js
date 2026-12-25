@@ -21,17 +21,20 @@
       var value = text(node);
       if (!value) return;
 
-      if (value.indexOf('load slider =') === 0 || value.indexOf('ΔT slider =') === 0) {
+      if (value.indexOf('load level =') === 0 || value.indexOf('ΔT =') === 0) {
         node.setAttribute('data-loads-low-priority', 'true');
       }
-      if (value.indexOf('Applicability:') >= 0) {
+      if (value.indexOf('Load duration:') >= 0) {
         node.setAttribute('data-loads-low-priority', 'true');
       }
       if (value.indexOf('GUIDED:') === 0) {
         setText(node, 'GUIDED: lateral control; axial movement depends on load case');
       }
       if (value.indexOf('ARRESTED:') === 0) {
-        setText(node, 'ARRESTED: rigid stop/anchor creates reaction path');
+        setText(node, 'ARRESTED: right rigid stop carries dominant lateral reaction; left anchor gives V↑ + M');
+      }
+      if (value.indexOf('RESTRAINED:') === 0) {
+        setText(node, 'RESTRAINED: double-anchored pipe blocks axial thermal ΔL');
       }
       if (value.indexOf('UNRESTRAINED:') === 0) {
         setText(node, 'UNRESTRAINED: displacement is largest; reaction path is limited');
@@ -50,7 +53,7 @@
     var ph = document.querySelector('main .pipe-grid .panel:nth-child(4) .ph');
     if (!ph) return;
     var spans = ph.querySelectorAll('span');
-    if (spans[0]) setText(spans[0], 'Panel 4 · route boundary');
+    if (spans[0]) setText(spans[0], 'Panel 4 · code basis');
     if (spans[1]) setText(spans[1], 'classify first');
   }
 
