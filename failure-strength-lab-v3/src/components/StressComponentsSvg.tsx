@@ -129,7 +129,7 @@ export function StressComponentsSvg({ state, status }: StressPanelProps) {
     <path d="M55 78H405 M55 240H405 M115 48V270 M230 48V270 M345 48V270" stroke="rgba(216,237,255,.07)" />
 
     <rect x="161" y="107" width="138" height="106" rx="10" fill="none" stroke="rgba(216,237,255,.18)" strokeDasharray="7 7" />
-    <SvgLabel x={230} y={100} text="undeformed reference" fill="rgba(216,237,255,.62)" size={11} />
+    <SvgLabel x={154} y={102} text="undeformed reference" fill="rgba(216,237,255,.62)" anchor="end" size={11} />
 
     <polygon points={points} fill="rgba(85,184,255,.16)" stroke="rgba(220,245,255,.92)" strokeWidth="4" filter="drop-shadow(0 16px 22px rgba(0,0,0,.35))" />
     <polygon points={points} fill="none" stroke="rgba(82,240,223,.34)" strokeWidth="10" opacity=".35" />
@@ -142,7 +142,7 @@ export function StressComponentsSvg({ state, status }: StressPanelProps) {
     <SvgLabel x={230} y={35} text="Plane-stress components at a point" fill={status.color} size={14} />
     <SvgLabel x={230} y={54} text={`derived: σ1 ${pct(d.sigma1)} · σ2 ${pct(d.sigma2)} · τmax ${pct(d.tauMax)}`} fill="rgba(216,237,255,.78)" size={11} />
     <StressLegend state={state} />
-    <SvgLabel x={230} y={323} text="derived quantities use the teaching percent scale; not a pipe-code acceptance check" fill="rgba(216,237,255,.72)" size={10} />
+    <SvgLabel x={230} y={323} text="derived values use the normalized % scale; not an ASME B31.3 stress check" fill="rgba(216,237,255,.72)" size={10} />
   </svg>;
 }
 
@@ -198,7 +198,7 @@ export function StressComponentExplanation({ state }: { state: LabState }) {
     ? 'Normal stress acts perpendicular to a selected cut plane. This view separates σx and σy before any pipe-coordinate or code-category interpretation.'
     : state.stressView === 'shear'
       ? 'Shear stress acts parallel to a cut plane. τxy and τyx are shown as a companion pair for static moment equilibrium of a small element.'
-      : 'Combined mode shows σx, σy, and τxy together, then derives principal stress and maximum in-plane shear on the same teaching scale.';
+      : 'Combined mode shows σx, σy, and τxy together, then derives principal stress and maximum in-plane shear on the same normalized scale.';
 
   return <div className="interp stress-readout">
     <span className="badge" style={{ color: COLORS.blue }}>plane stress basis</span>
@@ -213,7 +213,7 @@ export function StressComponentExplanation({ state }: { state: LabState }) {
       <div><span>Principal stress</span><b>σ1 {pct(d.sigma1)} · σ2 {pct(d.sigma2)}</b></div>
       <div><span>Max in-plane shear</span><b>τmax {pct(d.tauMax)} at radius of Mohr circle</b></div>
     </div>
-    <div className="bucket" style={{ borderColor: 'rgba(82,240,223,.28)' }}><b>Important boundary</b><span className="copy">The derived values are mechanics teaching values on the slider scale. They are not pipe stress allowables, not SIF-applied local stresses, and not a B31.3 acceptance result.</span></div>
+    <div className="bucket" style={{ borderColor: 'rgba(82,240,223,.28)' }}><b>Engineering scope</b><span className="copy">Derived values are continuum-mechanics quantities on the normalized input scale — not B31.3 allowable stresses, SIF-intensified branch stresses, or code compliance results.</span></div>
   </div>;
 }
 
@@ -223,9 +223,9 @@ export function StressTensorCard({ state }: { state: LabState }) {
   if (!state.showTensor) {
     return <div className="interp stress-readout">
       <span className="badge" style={{ color: COLORS.cyan }}>tensor hidden</span>
-      <h3 className="result-title">Tensor card is optional</h3>
-      <p className="copy">Enable “show tensor matrix” to connect the graphic to 2D plane-stress notation, principal stress, and Mohr-circle background.</p>
-      <div className="bucket"><b>Why optional?</b><span className="copy">The first objective is visual: perpendicular normal stress versus parallel shear stress. The tensor adds the derived mechanics layer.</span></div>
+      <h3 className="result-title">Tensor matrix hidden</h3>
+      <p className="copy">Enable “Show tensor matrix” to display the 2D Cauchy stress matrix, principal stresses, and Mohr-circle parameters.</p>
+      <div className="bucket"><b>Mechanics basis</b><span className="copy">Normal stress acts perpendicular to the cut face while shear stress acts tangentially; the tensor groups both into a single state.</span></div>
     </div>;
   }
 
@@ -240,13 +240,13 @@ export function StressTensorCard({ state }: { state: LabState }) {
       </div>
       <span>]</span>
     </div>
-    <p className="copy">For a classical small element without body couples, shear symmetry is shown as τxy = τyx. The panel now derives principal values from the same tensor.</p>
+    <p className="copy">For a classical continuum element without body couples, shear symmetry gives τxy = τyx, from which principal stresses follow directly.</p>
     <div className="table">
       <div><span>Matrix value</span><b>[{pct(state.sigmaX)}, {pct(state.tauXY)}; {pct(state.tauXY)}, {pct(state.sigmaY)}]</b></div>
       <div><span>Center / radius</span><b>σavg {pct(d.sigmaAvg)} · R {pct(d.radius)}</b></div>
       <div><span>Principal stresses</span><b>σ1 {pct(d.sigma1)} · σ2 {pct(d.sigma2)}</b></div>
       <div><span>θp</span><b>{num(d.principalAngleDeg)}° from x-face orientation</b></div>
-      <div><span>VM background</span><b>σv {pct(d.vonMises)} · educational only</b></div>
+      <div><span>Von Mises σv</span><b>{pct(d.vonMises)} · distortion-energy scalar</b></div>
     </div>
   </div>;
 }
@@ -256,15 +256,15 @@ export function StressEngineeringNote({ state }: { state: LabState }) {
 
   return <>
     <div className="interp stress-readout">
-      <span className="badge" style={{ color: COLORS.yellow }}>route boundary</span>
-      <h3 className="result-title">Local tensor first, pipe category later</h3>
-      <p className="copy">This tab defines local stress components and derived mechanics quantities. It deliberately stops before pipe-specific notation, load-case routing, SIFs, and code acceptance.</p>
+      <span className="badge" style={{ color: COLORS.yellow }}>analysis scope</span>
+      <h3 className="result-title">Local stress tensor vs. code categories</h3>
+      <p className="copy">This module defines local Cartesian stress components and transformed invariants prior to cylindrical pipe coordinates, load-case categorization, SIFs, and B31.3 evaluation.</p>
       <div style={{ display: 'grid', gap: 8 }}>
-        <div className="card" style={{ gridTemplateColumns: '32px 1fr', alignItems: 'start' }}><b className="stepNo">1</b><span><b>Component basis</b><br/><span className="copy">σx and σy are normal stresses. τxy is shear. The coordinate system and cut plane must be known before the component name has engineering meaning.</span></span></div>
-        <div className="card" style={{ gridTemplateColumns: '32px 1fr', alignItems: 'start' }}><b className="stepNo">2</b><span><b>Derived values</b><br/><span className="copy">σ1 = {pct(d.sigma1)}, σ2 = {pct(d.sigma2)}, τmax = {pct(d.tauMax)}, and σv = {pct(d.vonMises)} on the teaching scale.</span></span></div>
-        <div className="card" style={{ gridTemplateColumns: '32px 1fr', alignItems: 'start' }}><b className="stepNo">3</b><span><b>Pipe route not automatic</b><br/><span className="copy">Hoop, longitudinal, bending, torsion, pressure design, sustained, occasional, and displacement stress range are handled in later tabs.</span></span></div>
+        <div className="card" style={{ gridTemplateColumns: '32px 1fr', alignItems: 'start' }}><b className="stepNo">1</b><span><b>Component basis</b><br/><span className="copy">σx and σy are normal stresses; τxy is shear. Coordinate axes and cut-plane orientation must be defined before assigning physical pipe meaning.</span></span></div>
+        <div className="card" style={{ gridTemplateColumns: '32px 1fr', alignItems: 'start' }}><b className="stepNo">2</b><span><b>Principal invariants</b><br/><span className="copy">σ1 = {pct(d.sigma1)}, σ2 = {pct(d.sigma2)}, τmax = {pct(d.tauMax)}, and σv = {pct(d.vonMises)} on the normalized scale.</span></span></div>
+        <div className="card" style={{ gridTemplateColumns: '32px 1fr', alignItems: 'start' }}><b className="stepNo">3</b><span><b>Pipe coordinates & code categories</b><br/><span className="copy">Cylindrical hoop, axial/longitudinal, bending, torsion, and B31.3 pressure, sustained, occasional, and displacement checks are treated in subsequent modules.</span></span></div>
       </div>
-      {state.showSignConvention && <div className="bucket" style={{ borderColor: 'rgba(255,215,91,.28)' }}><b>Graphic convention</b><span className="copy">Positive normal stress is drawn as tensile/separating. Positive τxy is drawn as the top face shearing to the right with a balancing shear pair.</span></div>}
+      {state.showSignConvention && <div className="bucket" style={{ borderColor: 'rgba(255,215,91,.28)' }}><b>Sign convention</b><span className="copy">Positive normal stress is tensile (outward from the face). Positive τxy shears the +x face in the +y direction with balancing paired shear.</span></div>}
     </div>
     <StressLearningBar state={state} />
   </>;
@@ -364,42 +364,42 @@ function stressHelpers(state: LabState): StressLearningHelper[] {
     {
       title: 'Component boundary',
       route: showing,
-      concept: 'This tab is a local 2D Cartesian stress element. σx and σy are normal stresses on x/y faces; τxy is shear on the x-face in the y-direction.',
-      piping: 'A piping model may resolve local components, but engineers normally route results by physical source: pressure containment, sustained weight, occasional event, displacement range, support reaction, or nozzle load.',
-      b313: 'Do not route B31.3 checks directly from generic σx/σy/τxy. First identify design condition, load source, pipe coordinate, component geometry, and applicable stress category.',
-      sources: 'Strength-of-materials plane-stress theory; licensed ASME B31.3 and owner specifications for final route and wording.'
+      concept: '2D Cartesian plane-stress element: σx and σy are normal stresses on x/y faces; τxy is shear on the x-face in the y-direction.',
+      piping: 'Piping stress models evaluate results by load driver and coordinate basis: pressure containment, sustained dead weight, occasional events, displacement range, support loads, and nozzle reactions.',
+      b313: 'B31.3 compliance checks do not use raw Cartesian σx/σy/τxy directly; transform into cylindrical pipe coordinates and assign stress category first.',
+      sources: 'Continuum Mechanics / Plane Stress Transformation; ASME B31.3 & Project Piping Specification.'
     },
     {
       title: 'Principal stress and Mohr radius',
       route: `σ1 ${pct(d.sigma1)} · σ2 ${pct(d.sigma2)}`,
-      concept: 'Principal stresses are the normal stresses on rotated planes where in-plane shear becomes zero. The radius equals maximum in-plane shear on this teaching scale.',
-      piping: 'Principal stress is useful mechanics background, but piping reports usually require category-specific quantities such as hoop, longitudinal, bending, torsional shear, and displacement stress range.',
-      b313: 'Use principal/VM/Tresca ideas as background only until the Combined tab. B31.3 paragraph routing still starts from pressure, sustained, occasional, or displacement/flexibility logic.',
-      sources: 'Classical stress transformation and Mohr circle references; project code edition for acceptance rules.'
+      concept: 'Principal stresses act on rotated planes where in-plane shear is zero; Mohr-circle radius equals maximum in-plane shear τmax.',
+      piping: 'While principal stresses describe local continuum states, piping code reports require hoop, longitudinal, bending, torsional shear, and displacement stress range.',
+      b313: 'Principal stresses and Von Mises/Tresca yield criteria are evaluated in Combined Stress; B31.3 evaluations follow pressure, sustained, occasional, and flexibility clauses.',
+      sources: 'Classical Stress Transformation & Mohr Circle; ASME B31.3 Process Piping.'
     },
     {
       title: 'Shear pair and equilibrium',
       route: `τxy ${pct(state.tauXY)} · τmax ${pct(d.tauMax)}`,
-      concept: 'For the classical small element used here, the companion shear τyx is shown with τxy so the element satisfies moment equilibrium.',
-      piping: 'Torsion, restraints, branch details, and local discontinuities can create shear-related effects, but the route depends on the load case and pipe detail.',
-      b313: 'Shear contribution may enter sustained, occasional, expansion/displacement, torsion, or local/SIF assessment depending on the physical source. Do not label it by symbol alone.',
-      sources: 'Statics/stress-element equilibrium; pipe-stress software and B31.3 project notes for how torsion/local effects are reported.'
+      concept: 'Static moment equilibrium of an infinitesimal stress element requires complementary shear symmetry (τxy = τyx).',
+      piping: 'Torsional moments, eccentric supports, skewed restraints, and branch connections generate shear components tracked in pipe-local axes.',
+      b313: 'Shear effects enter sustained, occasional, and displacement stress calculations via torsional moment Mt / (2·Z) or B31J stress intensification factors.',
+      sources: 'Strength of Materials Equilibrium; ASME B31.3 & B31J.'
     },
     {
       title: 'Tensor card',
       route: state.showTensor ? 'visible' : 'hidden',
-      concept: 'The tensor card groups the local plane-stress terms and makes stress transformation, principal stress, Mohr circle, and equivalent-stress teaching possible.',
-      piping: 'Software may combine components internally, but the engineer still has to read the correct physical route and whether a local detail requires SIF/flexibility or separate evaluation.',
-      b313: 'Tensor notation is mechanics background. Code mapping still needs pipe size, wall, material, temperature, load case, SIF/flexibility treatment, support/nozzle context, and allowables.',
-      sources: 'Mechanics of materials for tensor notation; licensed B31.3, B31J/project basis, and owner specifications for project acceptance.'
+      concept: 'The symmetric 2D Cauchy stress tensor organizes normal and shear tractions for rotation, principal invariants, and equivalent-stress calculation.',
+      piping: 'Stress analysis software transforms global vectors into local element axes, applying fitting SIFs and flexibility factors before reporting code ratios.',
+      b313: 'Tensor notation provides the mechanics foundation; code checks require OD, wall thickness, corrosion allowance, temperature, allowables, and SIF basis.',
+      sources: 'Continuum Mechanics; ASME B31.3, B31J, and Project Piping Class Basis.'
     },
     {
-      title: 'B31.3 lens for Tab 3',
-      route: 'notation before equation',
-      concept: 'Tab 3 answers “what are σ and τ?” before asking whether a pipe passes. It separates generic mechanics from pipe-specific cylindrical notation and code categories.',
-      piping: 'Pressure creates hoop/longitudinal effects; weight and supports create longitudinal/bending effects; thermal/support movement creates displacement range; events are checked separately.',
-      b313: 'Initial map only: pressure design → 304; sustained/displacement categories → 302.3.5 family; occasional → 302.3.6; flexibility → 319; supports/materials/allowables → 321/323/Appendix A. Verify licensed edition.',
-      sources: 'Licensed ASME B31.3 project edition controls final wording; public mechanics references are background only.'
+      title: 'B31.3 code basis',
+      route: 'axes before equation',
+      concept: 'Establish local stress components and coordinate orientation before transforming to cylindrical pipe notation and code categories.',
+      piping: 'Pressure induces hoop/axial membrane stress; weight and restraints induce longitudinal bending; thermal expansion induces displacement range.',
+      b313: 'B31.3 mapping: pressure design → para. 304; sustained/displacement → para. 302.3.5; occasional → para. 302.3.6; flexibility → para. 319; supports/materials → para. 321/323/App. A.',
+      sources: 'ASME B31.3 Process Piping (governing project edition) and Owner Piping Specification.'
     },
   ];
 }

@@ -50,6 +50,7 @@ body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[data-loads-lo
 }
 
 body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[y="42"],
+body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[y="84"],
 body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[y="92"],
 body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[y="94"],
 body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[y="106"],
@@ -61,7 +62,8 @@ body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[y="112"] {
 body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[y="262"],
 body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[y="278"],
 body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[y="286"],
-body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[y="300"] {
+body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[y="300"],
+body[data-fs-mode="loads"] .pipe-grid .panel:nth-child(1) svg text[y="336"] {
   font-size: 10px !important;
   font-weight: 850 !important;
 }

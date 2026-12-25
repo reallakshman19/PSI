@@ -29,37 +29,37 @@
     if (activeLabel() !== 'Expansion') return;
 
     var titleCopy = document.querySelector('main .title-row p');
-    setText(titleCopy, 'Movement first; stress/reaction only after restraint. Keep pressure, sustained, and flexibility routes separate.');
+    setText(titleCopy, 'Free vs. restrained thermal expansion; evaluate displacement stress range (para. 319) separately from sustained gravity loads.');
 
     var panels = document.querySelectorAll('main .analysis-grid .panel');
-    setPanelTitle(panels[0], 'Panel 1 · expansion visual', 'movement / reaction');
+    setPanelTitle(panels[0], 'Panel 1 · expansion response', 'ΔL / reaction');
     setPanelTitle(panels[1], 'Panel 2 · equations', 'ΔL / εL,p');
-    setPanelTitle(panels[2], 'Panel 3 · route readout', 'B31.3 context');
+    setPanelTitle(panels[2], 'Panel 3 · engineering evaluation', 'ASME B31.3');
 
     Array.prototype.forEach.call(document.querySelectorAll('main .analysis-grid .panel:nth-child(1) svg text'), function (node) {
       var value = text(node);
       if (!value) return;
 
-      if (value.indexOf('Straight-pipe pressure elongation') === 0 || value.indexOf('Bend straightening belongs') === 0) {
+      if (value.indexOf('Straight-pipe axial pressure elongation') === 0 || value.indexOf('Elbow opening is evaluated') === 0) {
         node.setAttribute('data-expansion-low-priority', 'true');
       }
-      if (value === 'pressure strain cue') {
+      if (value === 'pressure axial') {
         setText(node, 'pressure axial');
       }
       if (value === 'cold / installed position') {
         setText(node, 'cold position');
       }
-      if (value === 'free growth: movement first, stress only if restrained') {
-        setText(node, 'free growth: movement first');
+      if (value.indexOf('free expansion: displacement') === 0) {
+        setText(node, 'free growth: displacement first');
       }
-      if (value.indexOf('Thermal movement routes through') === 0) {
-        setText(node, 'Movement route: flexibility / displacement range.');
+      if (value.indexOf('Thermal growth is displacement-controlled') === 0) {
+        setText(node, 'Displacement-controlled (B31.3 para. 319).');
       }
       if (value.indexOf('Unrestrained straight pipe') === 0) {
         setText(node, 'Unrestrained pipe — free expansion');
       }
       if (value.indexOf('Restrained straight pipe') === 0) {
-        setText(node, 'Restrained pipe — reaction cue');
+        setText(node, 'Restrained pipe — anchor reaction');
       }
     });
   }

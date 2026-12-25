@@ -13,14 +13,14 @@ export function cycleLabel(slider: number): string {
 }
 
 export function allowableStressRangePercent(logN: number): number {
-  // Conceptual base S-N boundary only, not a design curve.
+  // Qualitative base S-N screening curve only, not a project design curve.
   // Clamp so the curve never goes below 12 (floor) or above 92 (ceiling).
   return Math.max(12, Math.min(92, 92 - 11.5 * (logN - 2)));
 }
 
 export function fatigueDetailFactor(notchEnabled: boolean): number {
-  // Teaching modifier: weld toes/notches reduce fatigue margin versus a smooth detail.
-  // This is not an ASME/owner fatigue class and must not be used as a project design factor.
+  // Qualitative stress-concentration penalty: weld toes/notches reduce fatigue margin versus a smooth detail.
+  // Not an ASME B31J / project fatigue class and must not be used as a code design factor.
   return notchEnabled ? 0.82 : 1.0;
 }
 
@@ -34,14 +34,14 @@ export function fatigueDemandRatio(s: LabState): number {
 }
 
 export function fatigueSeverity(s: LabState): number {
-  // Severity is driven by demand / detail-adjusted teaching boundary.
-  // Below about 65% of the boundary, keep the visual in low-demand range.
+  // Severity is driven by demand / SCF-adjusted screening limit.
+  // Below about 65% of the limit, keep the indicator in low-demand range.
   return clamp((fatigueDemandRatio(s) - 0.65) / 0.55);
 }
 
 export function fatigueStatus(s: LabState): Status {
   const ratio = fatigueDemandRatio(s);
-  if (ratio > 1) return { badge: 'Fatigue crack-growth watch', color: COLORS.red, title: 'High cyclic damage tendency', copy: 'Repeated stress range is above the detail-adjusted teaching boundary. Check the load source, hotspot, cycles, and project fatigue/vibration criteria.' };
-  if (ratio > 0.82) return { badge: 'Fatigue-sensitive', color: COLORS.orange, title: 'Crack initiation margin is becoming important', copy: 'Repeated Δσ and cycles N make weld toes, notches, small-bore branches, and attachments important in metallic fatigue.' };
-  return { badge: 'Low cyclic demand', color: COLORS.green, title: 'Small fatigue demonstration demand', copy: 'The operating point is below the detail-adjusted conceptual S-N boundary. This is a teaching visual, not a fatigue assessment.' };
+  if (ratio > 1) return { badge: 'Fatigue crack-growth watch', color: COLORS.red, title: 'High cyclic damage potential', copy: 'Repeated stress range exceeds the detail-adjusted S-N screening limit. Verify cyclic load source, weld/branch detail, cycle count, and project fatigue or vibration acceptance criteria.' };
+  if (ratio > 0.82) return { badge: 'Fatigue-sensitive', color: COLORS.orange, title: 'Approaching fatigue initiation limit', copy: 'Repeated Δσ and cycles N govern fatigue life at weld toes, notches, small-bore branches, and welded attachments in metallic piping.' };
+  return { badge: 'Low cyclic demand', color: COLORS.green, title: 'Below S-N screening limit', copy: 'The operating point lies below the detail-adjusted qualitative S-N curve. Full fatigue assessment requires code SIFs and project cycle counts.' };
 }

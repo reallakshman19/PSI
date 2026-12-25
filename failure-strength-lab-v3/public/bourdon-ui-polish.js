@@ -29,26 +29,26 @@
     if (activeLabel() !== 'Bourdon') return;
 
     var titleCopy = document.querySelector('main .title-row p');
-    setText(titleCopy, 'Pressure drives bend opening; end restraint converts movement into support/nozzle reaction. Do not double-count it as an external force.');
+    setText(titleCopy, 'Internal pressure drives bend opening; end restraints convert deflection into support and equipment nozzle loads.');
 
     var panels = document.querySelectorAll('main .pipe-grid .panel');
-    setPanelTitle(panels[0], 'Panel 1 · Bourdon visual', 'pressure bend opening');
+    setPanelTitle(panels[0], 'Panel 1 · bend straightening', 'pressure opening');
     setPanelTitle(panels[1], 'Panel 2 · mechanism', 'pressure + curvature');
-    setPanelTitle(panels[2], 'Panel 3 · piping relevance', 'support / nozzle');
-    setPanelTitle(panels[3], 'Panel 4 · route readout', 'movement / reaction');
+    setPanelTitle(panels[2], 'Panel 3 · piping application', 'support / nozzle');
+    setPanelTitle(panels[3], 'Panel 4 · code basis', 'movement / reaction');
 
     Array.prototype.forEach.call(document.querySelectorAll('main .pipe-grid .panel:nth-child(1) svg text'), function (node) {
       var value = text(node);
       if (!value) return;
 
       if (value.indexOf('Pressure is the driver.') === 0) {
-        setText(node, 'Pressure drives bend opening; restraint creates reaction.');
+        setText(node, 'Pressure drives bend opening; end restraint induces reaction.');
       }
       if (value.indexOf('dashed = installed') === 0) {
         node.setAttribute('data-bourdon-low-priority', 'true');
       }
-      if (value === 'smooth pipe · pressure-derived cue') {
-        setText(node, 'pressure-derived cue');
+      if (value === 'pressure-driven bend opening') {
+        setText(node, 'pressure-induced opening');
       }
       if (value.indexOf('anchor/nozzle reaction:') === 0) {
         setText(node, value.replace('anchor/nozzle reaction:', 'anchor/nozzle:'));
@@ -57,7 +57,7 @@
         setText(node, value.replace('guide reaction:', 'guide:'));
       }
       if (value.indexOf('movement only:') === 0) {
-        setText(node, value.replace('movement only:', 'movement:'));
+        setText(node, value.replace('movement only:', 'displacement:'));
       }
     });
 

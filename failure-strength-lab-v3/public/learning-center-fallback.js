@@ -6,89 +6,89 @@
  */
 const FALLBACK_LEARNING = {
   Static: {
-    label: 'Tab 1 · Static Engineering Key Points',
-    subtitle: 'Behavior only: classify the piping load source and B31.3 route before any acceptance judgment.',
+    label: 'Static Mechanics — Engineering Basis',
+    subtitle: 'Uniaxial σ–ε response; classify piping loads under ASME B31.3 before compliance checks.',
     helpers: [
-      ['Formula boundary', 'direct axial only', 'σ = F/A is useful for direct axial stress only.', 'Real pipe checks also need pressure design, bending M/Z, SIFs, supports, nozzles, and displacement range.', 'Do not read visible yield or necking as B31.3 acceptance.', 'Licensed ASME B31.3 and project specifications govern final checks.']
+      ['Formula Scope', 'uniaxial σ = F/A', 'σ = F/A addresses direct uniaxial stress only.', 'Piping evaluation also requires internal pressure wall sizing, bending (M/Z), B31J SIFs, support spans, and expansion stress range.', 'Visible yielding or necking does not represent a B31.3 code allowable check.', 'ASME B31.3 Process Piping (project edition) and Project Piping Specifications.']
     ]
   }
 };
 
 const KEY_POINT_SETS = {
   Static: {
-    label: 'Tab 1 · Static Engineering Key Points',
-    subtitle: 'Behavior only: identify load source and B31.3 route before acceptance judgment.',
-    route: 'compact key points',
-    version: 'static-single-owner-v6',
+    label: 'Static Mechanics — Engineering Basis',
+    subtitle: 'Uniaxial σ–ε response; classify piping loads under ASME B31.3 before compliance checks.',
+    route: 'code & mechanics',
+    version: 'static-single-owner-v7',
     attrs: { 'data-crisp-static': 'true', 'data-static-owner': 'fallback-single-owner' },
     cards: [
       {
         cls: 'formula',
-        title: 'Formula boundary',
-        route: 'direct axial only',
+        title: 'Formula Scope',
+        route: 'uniaxial σ = F/A',
         points: [
-          'σ = F/A explains direct axial stress only.',
-          'Pipe checks also need pressure design, bending M/Z, SIFs, supports, nozzles, and displacement range.',
-          'Do not read visible yield or necking as B31.3 acceptance.'
+          'σ = F/A explains direct uniaxial stress only.',
+          'Piping evaluation also requires pressure wall sizing, bending (M/Z), B31J SIFs, supports, nozzles, and displacement range.',
+          'Visible yielding or necking does not represent an ASME B31.3 allowable check.'
         ]
       },
       {
         cls: 'concept',
-        title: 'Concept',
+        title: 'Mechanics',
         route: 'material behavior',
         points: [
-          'Elastic strain recovers; yield creates permanent strain.',
-          'Ductile metal may plastically deform and neck before rupture.',
-          'Brittle fracture may occur with little visible deformation.'
+          'Elastic strain recovers upon unloading; yield initiates permanent plastic strain.',
+          'Ductile metals deform plastically and neck prior to rupture.',
+          'Brittle fracture propagates rapidly from flaws with minimal plastic warning.'
         ]
       },
       {
         cls: 'piping',
-        title: 'Piping',
-        route: 'load path first',
+        title: 'Piping Application',
+        route: 'load path',
         points: [
-          'Static sources include weight, contents, pressure, support reactions, steady nozzle loads, and held displacements.',
-          'Hotspots are bends, tees, branches, reducers, welded attachments, supports, restraints, and nozzles.',
-          'Separate pressure containment from sustained bending, occasional events, and displacement stress range.'
+          'Static piping loads include dead weight, fluid contents, internal pressure, steady nozzle loads, and restrained anchor forces.',
+          'High-stress locations include elbows, tees, branch connections, reducers, welded attachments, supports, and nozzles.',
+          'Evaluate pressure containment separately from sustained bending, occasional loads, and displacement stress range.'
         ]
       },
       {
         cls: 'b313',
-        title: 'B31.3 map',
-        route: 'route before equation',
+        title: 'ASME B31.3 Basis',
+        route: 'stress categories',
         points: [
-          'Pressure → 304; sustained force/weight → 302.3.5; occasional event → 302.3.6.',
-          'Thermal, settlement, and equipment movement → 319 flexibility / displacement-stress-range logic.',
-          'Supports/materials/allowables → 321, 323, Appendix A; verify licensed edition and owner criteria.'
+          'Pressure containment → para. 304; sustained (SL) → para. 302.3.5; occasional (SOL) → para. 302.3.6.',
+          'Thermal, settlement, and equipment terminal growth → para. 319 flexibility & displacement stress range (SE).',
+          'Supports, materials, and allowables → para. 321, para. 323, and Appendix A per governing code edition.'
         ]
       },
       {
         cls: 'sources',
-        title: 'Sources',
-        route: 'authority hierarchy',
+        title: 'Standards & Basis',
+        route: 'governing codes',
         points: [
-          'Final authority: licensed ASME B31.3 project edition and project specifications.',
-          'Background only: strength-of-materials and practical pipe-stress references.',
-          'Interpretation aids such as Little P.Eng, WhatIsPiping, and vendor notes must be verified before project use.'
+          'Governing criteria: ASME B31.3 Process Piping (project edition) and Project Piping Specifications.',
+          'Component flexibility & SIFs: ASME B31J (or Appendix D where specified by project basis).',
+          'Equipment nozzle limits: API 610, API 617, NEMA SM23, WRC-107/537, and vendor datasheets.'
         ]
       }
     ]
   },
   Fatigue: {
-    label: 'Tab 2 · Fatigue Engineering Key Points',
-    subtitle: 'Screening only: classify the cyclic source, count cycles, find the local detail, then route to B31.3/owner fatigue criteria.',
-    route: 'fatigue key points',
-    version: 'fatigue-single-owner-v1',
+    label: 'Cyclic Fatigue — Engineering Basis',
+    subtitle: 'S–N screening: identify cyclic driver, cycle count N, and local SCF/SIF prior to B31.3 or fatigue assessment.',
+    route: 'code & mechanics',
+    version: 'fatigue-single-owner-v2',
     attrs: { 'data-crisp-fatigue': 'true', 'data-fatigue-owner': 'fallback-single-owner' },
     cards: [
       {
         cls: 'formula',
-        title: 'Boundary',
-        route: 'Δσ + N + detail',
+        title: 'Scope',
+        route: 'Δσ + N + SCF',
         points: [
-          'Fatigue is driven by repeated stress range Δσ and cycle count N, not one maximum static stress.',
-          'The displayed S-N line is a conceptual screening boundary, not a project design curve.',
-          'Weld/notch active mode lowers the teaching boundary to show detail sensitivity.'
+          'Fatigue life is governed by alternating stress range Δσ and cycle count N, not peak static stress alone.',
+          'The plotted S–N curve is a qualitative screening curve, not a project design fatigue curve.',
+          'Active weld/notch SCF lowers the screening limit to reflect local stress concentration.'
         ]
       },
       {
@@ -96,216 +96,216 @@ const KEY_POINT_SETS = {
         title: 'Mechanism',
         route: 'initiation → growth',
         points: [
-          'Cracks usually initiate at stress raisers: weld toes, notches, surface defects, pits, or sharp transitions.',
-          'Stable crack growth can occur below yield under many cycles.',
-          'Once a real crack exists, assessment normally moves toward inspection data, ΔK, crack size, and toughness.'
+          'Cracks initiate at stress raisers: weld toes, socket welds, notches, corrosion pits, or geometric discontinuities.',
+          'Stable fatigue crack propagation occurs below yield stress under high cycle counts.',
+          'Where planar flaws exist, evaluation shifts from S–N curves to NDE sizing, ΔK, and fracture toughness (KIC).'
         ]
       },
       {
         cls: 'piping',
-        title: 'Piping',
-        route: 'source + hotspot',
+        title: 'Piping Application',
+        route: 'driver + hotspot',
         points: [
-          'Cycle sources include thermal startup/shutdown, pressure pulsation, vibration, slugging, relief events, and repeated support movement.',
-          'High-risk details include small-bore branches, socket welds, drains/vents, clamps, shoes, trunnions, and branch welds.',
-          'A global line stress can look acceptable while a local weld/detail is the fatigue limit state.'
+          'Cyclic drivers include thermal startup/shutdown cycles, pressure pulsation, flow-induced vibration, slugging, and PSV discharge.',
+          'Critical locations include small-bore branch connections, socket welds, vents/drains, pipe shoes, trunnions, and weldolets.',
+          'Nominal line stress can meet sustained limits while a local weld detail governs fatigue life.'
         ]
       },
       {
         cls: 'b313',
-        title: 'B31.3 map',
-        route: 'route before curve',
+        title: 'ASME B31.3 Basis',
+        route: 'stress categories',
         points: [
-          'Thermal cycling → displacement stress range / flexibility route, mainly 302.3.5 and 319 family.',
-          'Vibration, pulsation, and severe cyclic service need owner/project fatigue criteria, not only the expansion range equation.',
-          'Detail realism may require SIF/flexibility basis such as B31J or project-approved legacy Appendix D treatment.'
+          'Thermal cycling → displacement stress range (SE) and stress-range reduction factor (f) under para. 302.3.5 / 319.',
+          'High-cycle vibration, pulsation, and severe-cyclic service require dedicated fatigue/vibration evaluation beyond SE.',
+          'Apply B31J (or project-specified App. D) SIFs for tees, branches, and welded attachments.'
         ]
       },
       {
         cls: 'sources',
-        title: 'Sources',
-        route: 'authority hierarchy',
+        title: 'Standards & Basis',
+        route: 'governing codes',
         points: [
-          'Final authority: licensed ASME B31.3 edition, owner severe-cyclic rules, and project specifications.',
-          'Background: S-N fatigue references, welded-joint fatigue references, fracture-mechanics references.',
-          'Practical checks: vibration screening, small-bore connection guidance, vendor/software fatigue notes; verify before use.'
+          'Governing criteria: ASME B31.3 (severe-cyclic & cycle factors), ASME BPVC Sec. VIII Div. 2 fatigue curves, and project vibration specs.',
+          'Component SIF basis: ASME B31J and validated stress model.',
+          'Field vibration screening: Energy Institute Guidelines (AVIF/FIV), small-bore bracing standards, and vendor fatigue limits.'
         ]
       }
     ]
   },
   'Stress Pt': {
-    label: 'Tab 3 · Stress Point Engineering Key Points',
-    subtitle: 'Mechanics only: define local σ/τ components and derived values before pipe notation or B31.3 acceptance.',
-    route: 'plane stress key points',
-    version: 'stress-point-single-owner-v2',
+    label: 'Plane Stress (2D) — Engineering Basis',
+    subtitle: 'Continuum mechanics basis: define Cartesian σ/τ components and principal invariants prior to cylindrical pipe coordinates.',
+    route: 'code & mechanics',
+    version: 'stress-point-single-owner-v3',
     attrs: { 'data-crisp-stress': 'true', 'data-stress-owner': 'fallback-single-owner' },
     cards: [
       {
         cls: 'formula',
-        title: 'Boundary',
-        route: 'local tensor only',
+        title: 'Scope',
+        route: '2D Cauchy tensor',
         points: [
-          'σx and σy are normal stresses on Cartesian faces; τxy is shear on the x-face in the y-direction.',
-          'Derived σ1, σ2, τmax, and VM are mechanics values on the teaching scale only.',
-          'Do not read this tab as pipe hoop/longitudinal stress or a code pass/fail result.'
+          'σx and σy act normal to Cartesian cut faces; τxy acts tangentially on the x-face in the y-direction.',
+          'Principal stresses (σ1, σ2), τmax, and σv are normalized continuum invariants.',
+          'Cartesian element values do not represent pipe hoop stress or B31.3 code acceptance.'
         ]
       },
       {
         cls: 'concept',
-        title: 'Concept',
-        route: 'transform before judge',
+        title: 'Mechanics',
+        route: 'stress transformation',
         points: [
-          'Principal stresses occur on rotated planes where in-plane shear is zero.',
-          'τmax is the Mohr-circle radius for this 2D teaching state.',
-          'The exaggerated shape cue is not a calculated strain or failure deformation.'
+          'Principal stresses occur on rotated planes (θp) where in-plane shear vanishes.',
+          'τmax equals the Mohr-circle radius for the 2D stress state.',
+          'Exaggerated element distortion illustrates normal stretch vs. shear skew, not calculated strain.'
         ]
       },
       {
         cls: 'piping',
-        title: 'Piping',
-        route: 'coordinate matters',
+        title: 'Piping Application',
+        route: 'axis orientation',
         points: [
-          'A pipe result must identify coordinate system, cut plane, load case, and physical source.',
-          'Hoop σθ, longitudinal σL, bending M/Z, torsion τt, SIFs, supports, and nozzles are handled in later tabs.',
-          'A local tensor can support interpretation, but pipe-stress review is category and detail driven.'
+          'Pipe stress results require defining local centerline axes, cut plane, load case, and physical driver.',
+          'Circumferential hoop (σθ), longitudinal (σL), bending (M/Z), and torsional shear (τt) are handled in Pipe Stress.',
+          'Centerline beam stress reports rely on code stress categories and B31J fitting SIFs.'
         ]
       },
       {
         cls: 'b313',
-        title: 'B31.3 map',
-        route: 'route before equation',
+        title: 'ASME B31.3 Basis',
+        route: 'stress categories',
         points: [
-          'Pressure design → 304; sustained/displacement categories → 302.3.5 family; occasional → 302.3.6.',
-          'Flexibility/displacement range → 319; supports/materials/allowables → 321, 323, Appendix A.',
-          'Use relevant code edition and Client criteria before evaluating/reporting any stress components.'
+          'Pressure wall design → para. 304; sustained & displacement categories → para. 302.3.5; occasional → para. 302.3.6.',
+          'Flexibility & expansion range → para. 319; supports, materials & allowables → para. 321, 323, App. A.',
+          'Verify governing code edition, project specification, and fitting SIF basis.'
         ]
       },
       {
         cls: 'sources',
-        title: 'Sources',
-        route: 'authority hierarchy',
+        title: 'Standards & Basis',
+        route: 'governing codes',
         points: [
-          'Mechanics background: plane stress transformation, Mohr circle, principal stress, and equivalent stress references.',
-          'Final authority: licensed ASME B31.3 project edition and project specifications.',
-          'SIF/flexibility/local-detail basis may require B31J, project notes, or validated software documentation.'
+          'Mechanics basis: Continuum Mechanics plane-stress transformation, Mohr circle, and principal invariants.',
+          'Governing code: ASME B31.3 Process Piping (project edition) and Project Piping Specifications.',
+          'Local discontinuity / FEA assessment: ASME B31J, WRC-107/537, or ASME BPVC Sec. VIII Div. 2.'
         ]
       }
     ]
   },
   'Pipe Stress': {
-    label: 'Tab 4 · Pipe Stress Engineering Key Points',
-    subtitle: 'Route map only: separate pipe-local components by source before pressure, sustained, occasional, or displacement/flexibility evaluation.',
-    route: 'pipe component key points',
-    version: 'pipe-stress-single-owner-v1',
+    label: 'Pipe Stress Components — Engineering Basis',
+    subtitle: 'Cylindrical pipe coordinates: isolate σθ, σL, bending M/Z, and τt by physical driver before B31.3 code evaluation.',
+    route: 'code & mechanics',
+    version: 'pipe-stress-single-owner-v2',
     attrs: { 'data-crisp-pipe': 'true', 'data-pipe-owner': 'fallback-single-owner' },
     cards: [
       {
         cls: 'formula',
-        title: 'Boundary',
-        route: 'component ≠ acceptance',
+        title: 'Scope',
+        route: 'cylindrical axes',
         points: [
-          'σθ is hoop/circumferential membrane stress; σL is longitudinal membrane or bending stress; τt is torsional shear.',
-          'M/Z, SIFs, wall thickness, corrosion allowance, and flexibility basis are separate checks, not one generic slider.',
-          'Do not collapse pipe components into a code pass/fail result before load source and category are known.'
+          'σθ is circumferential hoop stress; σL is axial/longitudinal membrane or bending stress; τt is torsional shear.',
+          'Wall sizing, M/Z section modulus, B31J SIFs, and corrosion allowance enter separate code checks.',
+          'Assign load origin and B31.3 category before combining pipe stress components.'
         ]
       },
       {
         cls: 'concept',
-        title: 'Concept',
+        title: 'Mechanics',
         route: 'pipe-local axes',
         points: [
-          'Pipe stress uses cylindrical/local axes, not generic Cartesian σx/σy labels.',
-          'Pressure mainly creates hoop stress and pressure-related longitudinal effects.',
-          'Weight, wind, seismic, terminal movement, and thermal restraint can all create longitudinal bending, but they route differently.'
+          'Pipe walls use cylindrical coordinates rather than Cartesian σx/σy notation.',
+          'Internal pressure generates hoop tension (σθ) and closed-end longitudinal pressure tension.',
+          'Weight, wind/seismic, and restrained thermal growth all induce longitudinal bending (σL) under distinct code categories.'
         ]
       },
       {
         cls: 'piping',
-        title: 'Piping',
-        route: 'source + detail',
+        title: 'Piping Application',
+        route: 'driver + fitting',
         points: [
-          'Pressure containment is mostly thickness/rating/material basis; support moves do not remove hoop stress.',
-          'Sustained bending is driven by pipe, fluid, insulation, valves, supports, and span layout.',
-          'Local details such as bends, tees, branches, trunnions, shoes, and nozzles may need SIF/flexibility or local checks.'
+          'Hoop stress is governed by wall thickness, rating, and material allowable stress; support adjustments do not reduce σθ.',
+          'Sustained bending depends on pipe/fluid/insulation weight, valve mass, and support span spacing.',
+          'Elbows, tees, branch connections, trunnions, and nozzles require B31J SIFs and flexibility factors (k).'
         ]
       },
       {
         cls: 'b313',
-        title: 'B31.3 map',
-        route: 'route before report',
+        title: 'ASME B31.3 Basis',
+        route: 'stress categories',
         points: [
-          'Pressure containment → 304 family; sustained force/weight → 302.3.5; occasional event → 302.3.6.',
-          'Thermal/support/equipment displacement → 319 flexibility and displacement-stress-range logic.',
-          'Supports/materials/allowables/detail realism → 321, 323, Appendix A, and B31J or approved legacy Appendix D basis.'
+          'Pressure design → para. 304; sustained (SL) → para. 302.3.5; occasional (SOL) → para. 302.3.6.',
+          'Thermal & terminal displacement → para. 319 flexibility and displacement stress range (SE).',
+          'Supports, materials, allowables & SIFs → para. 321, 323, Appendix A, and ASME B31J (or App. D).'
         ]
       },
       {
         cls: 'sources',
-        title: 'Sources',
-        route: 'authority hierarchy',
+        title: 'Standards & Basis',
+        route: 'governing codes',
         points: [
-          'Final authority: relevant code edition, Client criteria, project specifications, and validated software basis.',
-          'Background: thin-wall cylinder, beam bending, torsion, stress-intensification, and pipe-support references.',
-          'Practical interpretation aids must be verified before project evaluation or reporting.'
+          'Governing basis: ASME B31.3, ASME B31J, Project Piping Specification, and validated stress model.',
+          'Mechanics basis: thin-wall pressure vessel theory, beam bending, torsion, and elbow ovalization.',
+          'Equipment interface allowables: API 610, API 617, NEMA SM23, WRC-107/537, and vendor criteria.'
         ]
       }
     ]
   },
   Expansion: {
-    label: 'Tab 5 · Expansion Engineering Key Points',
-    subtitle: 'Route map only: separate free thermal movement, restraint reaction, pressure axial strain, and Bourdon bend opening before reporting.',
-    route: 'expansion key points',
-    version: 'expansion-single-owner-v1',
+    label: 'Pipe Thermal Expansion — Engineering Basis',
+    subtitle: 'Isolate free thermal growth (ΔL), restraint reactions, Poisson pressure elongation, and elbow Bourdon effects.',
+    route: 'code & mechanics',
+    version: 'expansion-single-owner-v2',
     attrs: { 'data-crisp-expansion': 'true', 'data-expansion-owner': 'fallback-single-owner' },
     cards: [
       {
         cls: 'formula',
-        title: 'Boundary',
-        route: 'movement ≠ stress',
+        title: 'Scope',
+        route: 'displacement ≠ stress',
         points: [
-          'Free thermal growth is displacement: ΔL = α·L·ΔT.',
-          'Stress/reaction appears when anchors, guides, stops, friction, equipment, or supports restrain movement.',
-          'Do not treat ideal EαΔT as an automatic B31.3 expansion-stress report value.'
+          'Unrestrained thermal growth is pure axial displacement: ΔL = α·L·ΔT.',
+          'Stress and reaction loads arise when anchors, line stops, tight guides, friction, or stiff nozzles resist ΔL.',
+          'Ideal rigid-bar stress (EαΔT) is an upper-bound reference, not a piping flexibility code calculation.'
         ]
       },
       {
         cls: 'concept',
-        title: 'Concept',
-        route: 'restraint creates load',
+        title: 'Mechanics',
+        route: 'restraint load',
         points: [
-          'Thermal expansion is displacement-controlled and usually secondary/self-limiting in flexible piping.',
-          'A fully restrained straight member has an ideal stress cue ST = EαΔT, but real systems redistribute through flexibility.',
-          'Pressure elongation is a straight-pipe axial-strain cue; bend opening is kept in the Bourdon tab.'
+          'Thermal expansion is displacement-controlled and self-limiting across flexible piping layouts.',
+          'While a fully fixed straight bar develops ST = EαΔT, real layouts relieve stress via elbow rotation and offset bending.',
+          'Straight-pipe pressure strain εL,p = (SL − νSH)/E is distinct from curved-elbow Bourdon opening.'
         ]
       },
       {
         cls: 'piping',
-        title: 'Piping',
-        route: 'clearance + reactions',
+        title: 'Piping Application',
+        route: 'layout & clearances',
         points: [
-          'Check expansion loops, offsets, anchors, guides, support travel, spring cans, equipment nozzles, and adjacent steel clearances.',
-          'Settlement, thermal growth, equipment movement, and support displacement are movement-route problems, not ordinary weight-only stress.',
-          'Pressure containment remains a separate wall-thickness/design route even when pressure also creates small axial strain.'
+          'Verify expansion loops, Z/L-offsets, anchor loads, guide travel, spring variability, nozzle loads, and rack clearances.',
+          'Thermal growth, foundation settlement, and tank/vessel nozzle growth are displacement-controlled cases, distinct from sustained weight.',
+          'Pressure wall sizing remains governed by para. 304 regardless of axial pressure elongation.'
         ]
       },
       {
         cls: 'b313',
-        title: 'B31.3 map',
-        route: '319 route first',
+        title: 'ASME B31.3 Basis',
+        route: 'para. 319 flexibility',
         points: [
-          'Thermal, settlement, and equipment movement → 319 flexibility / displacement-stress-range route.',
-          'Pressure containment → 304; sustained weight/force → 302.3.5; occasional events → 302.3.6; supports → 321.',
-          'Use relevant code edition and Client criteria before evaluating/reporting expansion stresses, movements, reactions, or nozzle loads.'
+          'Thermal, settlement, and equipment terminal growth → para. 319 flexibility and para. 302.3.5 displacement stress range (SE).',
+          'Pressure containment → para. 304; sustained (SL) → para. 302.3.5; occasional (SOL) → para. 302.3.6; supports → para. 321.',
+          'Verify governing code edition, project specification, and rotating/static equipment nozzle limits.'
         ]
       },
       {
         cls: 'sources',
-        title: 'Sources',
-        route: 'authority hierarchy',
+        title: 'Standards & Basis',
+        route: 'governing codes',
         points: [
-          'Final authority: relevant code edition, Client criteria, project specifications, and validated software basis.',
-          'Background: thermal strain, elastic restraint, thin-wall pressure strain, and piping flexibility references.',
-          'Practical interpretation aids must be verified before project evaluation or reporting.'
+          'Governing basis: ASME B31.3 (para. 319, App. C thermal expansion coefficients), ASME B31J, and Project Piping Specifications.',
+          'Mechanics basis: thermal strain, elastic axial restraint, and thin-wall Poisson axial strain.',
+          'Nozzle/support evaluation: API 610, NEMA SM23, WRC-107/537, and spring hanger vendor data.'
         ]
       }
     ]
@@ -343,7 +343,7 @@ function applyPanelChrome(layer, title, heading, subtitle, routeEl, data) {
   title.textContent = data.label;
   heading.textContent = data.label;
   subtitle.textContent = data.subtitle;
-  if (routeEl) routeEl.textContent = data.route || 'compact key points';
+  if (routeEl) routeEl.textContent = data.route || 'code & mechanics';
 }
 
 function clearCrispAttrs(layer) {
@@ -370,9 +370,9 @@ function renderKeyPointSet(label, layer, title, heading, subtitle, grid) {
   Object.entries(keyPointSet.attrs || {}).forEach(([name, value]) => layer.setAttribute(name, value));
 
   const openLabel = layer.querySelector('.open-label');
-  if (openLabel) openLabel.textContent = '▼ Open key points';
+  if (openLabel) openLabel.textContent = '▼ Expand engineering notes';
   const closeLabel = layer.querySelector('.close-label');
-  if (closeLabel) closeLabel.textContent = '▲ Collapse panel';
+  if (closeLabel) closeLabel.textContent = '▲ Collapse notes';
 
   const fingerprint = `${keyPointSet.version}|${keyPointSet.cards.length}`;
   const versionAttr = `data-${keyAttrStem(label)}-version`;
@@ -431,7 +431,7 @@ function renderFallbackLearning() {
   applyPanelChrome(layer, title, heading, subtitle, layer.querySelector('.fallback-route'), {
     label: data.label,
     subtitle: data.subtitle,
-    route: 'compact key points'
+    route: 'code & mechanics'
   });
   clearCrispAttrs(layer);
   grid.className = 'fallback-helper-grid';
@@ -447,10 +447,10 @@ function renderFallbackLearning() {
     return `<details class="fallback-helper" ${index === 0 || hTitle.includes('B31.3') ? 'open' : ''}>
       <summary><span>${hTitle}</span><span class="fallback-helper-route"><span>${route}</span><span class="show-label">▼ Show</span><span class="hide-label">▲ Hide</span></span></summary>
       <div class="fallback-helper-body">
-        <div class="fallback-cell"><b style="color:#52f0df">Concept</b><span>${concept}</span></div>
-        <div class="fallback-cell"><b style="color:#55b8ff">Piping</b><span>${piping}</span></div>
-        <div class="fallback-cell"><b style="color:#ffd75b">B31.3 map</b><span>${b313}</span></div>
-        ${sources ? `<div class="fallback-cell"><b style="color:#b884ff">Sources</b><span>${sources}</span></div>` : ''}
+        <div class="fallback-cell"><b style="color:#52f0df">Mechanics</b><span>${concept}</span></div>
+        <div class="fallback-cell"><b style="color:#55b8ff">Piping Application</b><span>${piping}</span></div>
+        <div class="fallback-cell"><b style="color:#ffd75b">ASME B31.3 Basis</b><span>${b313}</span></div>
+        ${sources ? `<div class="fallback-cell"><b style="color:#b884ff">Codes & Standards</b><span>${sources}</span></div>` : ''}
       </div>
     </details>`;
   }).join('');

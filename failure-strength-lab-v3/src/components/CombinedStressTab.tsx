@@ -6,7 +6,7 @@ export type CombinedStressState = {
   sL: number;   // 0-100 longitudinal stress % of reference stress S, sign handled separately
   sLSign: 'tension' | 'compression';
   theory: 'vonmises' | 'tresca';
-  allowableFactor: number; // teaching utilization limit, not a project allowable
+  allowableFactor: number; // screening utilization limit on normalized S scale
 };
 
 type CombinedMetrics = {
@@ -86,42 +86,42 @@ function ratioColor(value: number, allowable: number) {
 
 function signInteraction(state: CombinedStressState, m: CombinedMetrics) {
   if (state.sLSign === 'compression' && state.sL > 0) {
-    return 'Hoop tension with longitudinal compression increases the stress difference; both VM and Tresca can rise quickly.';
+    return 'Hoop tension combined with longitudinal compression increases principal shear stress (σH − σL), raising both Von Mises and Tresca equivalents.';
   }
   if (state.sL > state.sH * 1.25) {
-    return 'Longitudinal stress dominates this teaching point; identify whether it comes from sustained bending, occasional load, thermal displacement, or terminal movement.';
+    return 'Longitudinal stress dominates; separate sustained weight/pressure (para. 302.3.5), occasional (para. 302.3.6), and thermal displacement (para. 319) contributors.';
   }
   if (state.sH > state.sL * 1.35) {
-    return 'Hoop stress dominates this teaching point; keep pressure containment and pressure-related longitudinal effects routed separately.';
+    return 'Hoop stress dominates; evaluate internal pressure containment (para. 304) independently from axial bending checks.';
   }
-  return `Balanced hoop/longitudinal input. VM=${pct(m.vonMisesVal)}%S and Tresca=${pct(m.trescaVal)}%S are theory-screen values on the same point.`;
+  return `Biaxial stress state: Von Mises = ${pct(m.vonMisesVal)}%S and Tresca = ${pct(m.trescaVal)}%S on the normalized yield surface.`;
 }
 
 function combinedRouteRows(state: CombinedStressState, m: CombinedMetrics): CombinedRouteRow[] {
   return [
     {
-      label: 'Theory screen',
-      value: `${m.activeName} is a yield-theory comparison on σH/σL. It is not a universal B31.3 pass/fail check.`
+      label: 'Yield criterion',
+      value: `${m.activeName} compares biaxial σH and σL on one yield locus; ASME B31.3 evaluates pressure, sustained, occasional, and displacement categories separately.`
     },
     {
-      label: 'Stress source',
-      value: 'σH normally routes to pressure containment; σL may include pressure axial, weight bending, occasional bending, thermal displacement, or terminal movement.'
+      label: 'Component drivers',
+      value: 'σH stems from internal pressure; σL aggregates closed-end pressure axial force, dead-weight bending, occasional bending, and thermal/settlement restraint.'
     },
     {
-      label: 'Sign effect',
+      label: 'Biaxial interaction',
       value: signInteraction(state, m)
     },
     {
-      label: 'B31.3 map',
-      value: 'Pressure containment → 304; sustained force/weight → 302.3.5; occasional event → 302.3.6; displacement/flexibility → 319.'
+      label: 'ASME B31.3 basis',
+      value: 'Pressure design → para. 304; sustained (SL) → para. 302.3.5; occasional (SOL) → para. 302.3.6; displacement range (SE) → para. 319.'
     },
     {
-      label: 'Detail basis',
-      value: 'Bends, tees, branches, SIFs, flexibility factors, local stresses, and support/nozzle loads must come from the approved model basis.'
+      label: 'Component details',
+      value: 'Elbows, tees, branch connections, and local nozzle shells require B31J / App. D SIFs, flexibility factors (k), or FEA stress linearization.'
     },
     {
-      label: 'Reporting boundary',
-      value: 'Use relevant code edition and Client criteria before evaluating/reporting combined or equivalent stress utilization.'
+      label: 'Project basis',
+      value: 'Verify governing code edition, project piping specification, and temperature-dependent allowables (Sh, SA) before certifying stress ratios.'
     }
   ];
 }
@@ -146,17 +146,17 @@ export function CombinedStressYieldSvg({ state }: { state: CombinedStressState }
       <rect x="14" y="18" width="432" height="296" rx="28" fill="rgba(255,255,255,.023)" stroke="rgba(190,220,255,.10)" />
       <path d="M55 68H405 M55 164H405 M55 260H405 M134 48V282 M230 48V282 M326 48V282" stroke="rgba(216,237,255,.07)" />
 
-      <text x="230" y="36" textAnchor="middle" className="label" fill={COLORS.cyan}>
+      <text x="230" y="32" textAnchor="middle" className="label" fill={COLORS.cyan}>
         Yield-theory screen in σH–σL space
       </text>
 
       {/* axes: both checks use these same S-based axes */}
       <path d={`M${cx - scale - 24} ${cy} H${cx + scale + 34}`}
         stroke="rgba(216,237,255,.48)" strokeWidth="2" fill="none" markerEnd="url(#arrow)" />
-      <path d={`M${cx} ${cy + scale + 24} V${cy - scale - 24}`}
+      <path d={`M${cx} ${cy + scale + 24} V${cy - scale - 20}`}
         stroke="rgba(216,237,255,.48)" strokeWidth="2" fill="none" markerEnd="url(#arrow)" />
       <text x={cx + scale + 36} y={cy + 5} fill="#a9bdd5" fontSize="11" fontWeight="900">σH / S</text>
-      <text x={cx + 8} y={cy - scale - 26} fill="#a9bdd5" fontSize="11" fontWeight="900">σL / S</text>
+      <text x={cx + 12} y={cy - scale - 10} fill="#a9bdd5" fontSize="11" fontWeight="900">σL / S</text>
       <text x={cx - 20} y={cy + 14} fill="#a9bdd5" fontSize="10">0</text>
       {([[-1, '−1.0S'], [1, '1.0S']] as const).map(([v, lbl]) => {
         const n = Number(v);
@@ -185,8 +185,8 @@ export function CombinedStressYieldSvg({ state }: { state: CombinedStressState }
         fill="none" stroke={state.theory === 'vonmises' ? COLORS.cyan : inactiveColor}
         strokeWidth={state.theory === 'vonmises' ? 2.2 : 1.1}
         strokeDasharray="5 5" opacity={state.theory === 'vonmises' ? .72 : .32} />
-      <text x={300} y={80} fill={activeColor} fontSize="10" fontWeight="900" opacity=".88">
-        teaching limit = {(AF * 100).toFixed(0)}%S, no graph rescale
+      <text x={294} y={80} fill={activeColor} fontSize="10" fontWeight="900" opacity=".88">
+        screening limit = {(AF * 100).toFixed(0)}%S
       </text>
 
       {/* crosshairs and operating point */}
@@ -194,24 +194,24 @@ export function CombinedStressYieldSvg({ state }: { state: CombinedStressState }
       <path d={`M${cx} ${dotY} H${dotX}`} stroke="rgba(255,215,91,.42)" strokeDasharray="4 5" />
       <circle cx={dotX} cy={dotY} r="9" fill={dotColor} stroke="#06101d" strokeWidth="2.5" />
       <circle cx={dotX} cy={dotY} r="18" fill="none" stroke={dotColor} strokeOpacity=".42" strokeWidth="3" />
-      <text x={Math.min(dotX + 14, 390)} y={Math.max(dotY - 14, 38)} fill={dotColor} fontSize="12" fontWeight="900">
-        input point
+      <text x={Math.min(dotX + 14, 390)} y={Math.abs(dotY - cy) < 28 ? dotY - 20 : Math.max(dotY - 14, 38)} fill={dotColor} fontSize="12" fontWeight="900">
+        stress state
       </text>
-      <text x={Math.min(dotX + 14, 390)} y={Math.max(dotY + 4, 54)} className="muted">
+      <text x={Math.min(dotX + 14, 390)} y={Math.abs(dotY - cy) < 28 ? dotY - 4 : Math.max(dotY + 4, 54)} className="muted">
         VM {pct(m.vonMisesVal)}%S · Tresca {pct(m.trescaVal)}%S
       </text>
 
-      <text x="104" y="300" textAnchor="start" fill={m.vmPass ? COLORS.green : COLORS.red} fontSize="11" fontWeight="900">
+      <text x="58" y="300" textAnchor="start" fill={m.vmPass ? COLORS.green : COLORS.red} fontSize="11" fontWeight="900">
         VM = {pct(m.vonMisesVal)}%S {m.vmPass ? '✓' : '✗'}
       </text>
       <text x="230" y="300" textAnchor="middle" fill="#a9bdd5" fontSize="11" fontWeight="900">
         limit = {(AF * 100).toFixed(0)}%S
       </text>
-      <text x="356" y="300" textAnchor="end" fill={m.trPass ? COLORS.green : COLORS.red} fontSize="11" fontWeight="900">
+      <text x="402" y="300" textAnchor="end" fill={m.trPass ? COLORS.green : COLORS.red} fontSize="11" fontWeight="900">
         Tresca = {pct(m.trescaVal)}%S {m.trPass ? '✓' : '✗'}
       </text>
       <text x="230" y="320" textAnchor="middle" className="caseLabel" fill={m.activePass ? COLORS.green : COLORS.red}>
-        {m.activeName} theory screen: {m.activePass ? 'inside' : 'over'} — SC = {pct(m.activeVal)}%S {m.activePass ? '≤' : '>'} {(AF * 100).toFixed(0)}%S
+        {m.activeName} screen: {m.activePass ? 'within' : 'exceeds'} — σeq = {pct(m.activeVal)}%S {m.activePass ? '≤' : '>'} {(AF * 100).toFixed(0)}%S
       </text>
     </svg>
   );
@@ -283,13 +283,13 @@ export function CombinedStressPipeSection({ state }: { state: CombinedStressStat
       <rect x={76} y={276} width={clamp(m.activeVal, 0, 1) * 308} height="14" rx="7"
         fill={`${scColor}88`} stroke={scColor} strokeWidth="1.5" />
       <path d={`M${76 + clamp(state.allowableFactor, 0, 1) * 308} 272 V295`} stroke="rgba(216,237,255,.72)" strokeWidth="2" />
-      <text x="230" y="289" textAnchor="middle" fill={scColor} fontSize="11" fontWeight="900">
-        {m.activeName} SC = {pct(m.activeVal)}%S
+      <text x="230" y="303" textAnchor="middle" fill={scColor} fontSize="11" fontWeight="900">
+        {m.activeName} σeq = {pct(m.activeVal)}%S (limit {(state.allowableFactor * 100).toFixed(0)}%S)
       </text>
       <text x="230" y="318" textAnchor="middle" className="caseLabel" fill={scColor}>
         {m.activePass
-          ? `${m.activeName} screen inside teaching limit: ${pct(m.activeVal)}%S ≤ ${(state.allowableFactor * 100).toFixed(0)}%S`
-          : `${m.activeName} screen exceeds teaching limit: ${pct(m.activeVal)}%S > ${(state.allowableFactor * 100).toFixed(0)}%S`}
+          ? `${m.activeName} screen within limit: ${pct(m.activeVal)}%S ≤ ${(state.allowableFactor * 100).toFixed(0)}%S`
+          : `${m.activeName} screen exceeds limit: ${pct(m.activeVal)}%S > ${(state.allowableFactor * 100).toFixed(0)}%S`}
       </text>
     </svg>
   );
@@ -305,32 +305,32 @@ export function CombinedStressReadout({ state }: { state: CombinedStressState })
   return (
     <div className="interp stress-readout">
       <span className="badge" style={{ color }}>
-        {m.activeName} theory · fixed σH/σL scale
+        {m.activeName} yield locus · normalized σH/σL scale
       </span>
       <h3 className="result-title">
-        {m.activePass ? 'Equivalent-stress screen: inside teaching limit' : 'Equivalent-stress screen: over teaching limit'}
+        {m.activePass ? 'Equivalent-stress screen: within screening limit' : 'Equivalent-stress screen: exceeds screening limit'}
       </h3>
       <p className="copy">
-        Von Mises and Tresca compare the same hoop/longitudinal input point on one S-based graph. This tab is a yield-theory screen for combined stress interaction; it is not a universal B31.3 acceptance calculation. First classify the source of each stress component, then report by the applicable code/project route.
+        Von Mises and Tresca evaluate the same biaxial (σH, σL) stress state on a fixed normalized S scale. Use this yield-criterion screen alongside separate ASME B31.3 pressure, sustained, occasional, and displacement evaluations.
       </p>
       <div className="table">
-        <div><span>σH input</span><b>{state.sH}%S ({state.sH > 67 ? 'high pressure-driven cue' : 'moderate pressure cue'})</b></div>
+        <div><span>σH input</span><b>{state.sH}%S ({state.sH > 67 ? 'high pressure hoop demand' : 'moderate pressure hoop demand'})</b></div>
         <div><span>σL input</span><b>{state.sL}%S {state.sLSign}</b></div>
-        <div><span>Von Mises SC</span>
+        <div><span>Von Mises σeq</span>
           <b style={{ color: m.vmPass ? COLORS.green : COLORS.red }}>
-            {pct(m.vonMisesVal)}%S {m.vmPass ? 'inside' : 'over'} {(AF * 100).toFixed(0)}%S
+            {pct(m.vonMisesVal)}%S {m.vmPass ? 'within' : 'exceeds'} {(AF * 100).toFixed(0)}%S
           </b>
         </div>
-        <div><span>Tresca SC</span>
+        <div><span>Tresca σeq</span>
           <b style={{ color: m.trPass ? COLORS.green : COLORS.red }}>
-            {pct(m.trescaVal)}%S {m.trPass ? 'inside' : 'over'} {(AF * 100).toFixed(0)}%S
+            {pct(m.trescaVal)}%S {m.trPass ? 'within' : 'exceeds'} {(AF * 100).toFixed(0)}%S
           </b>
         </div>
-        <div><span>Active theory</span><b>{state.theory === 'vonmises' ? 'Von Mises (distortion energy, ellipse)' : 'Tresca (maximum shear, hexagon)'}</b></div>
+        <div><span>Yield criterion</span><b>{state.theory === 'vonmises' ? 'Von Mises (distortion energy ellipse)' : 'Tresca (maximum shear hexagon)'}</b></div>
       </div>
       <div className="bucket" style={{ borderColor: 'rgba(82,240,223,.28)' }}>
-        <b>Scale correction</b>
-        <span className="copy">Both surfaces use σH/S and σL/S axes. The dashed teaching envelope is scaled by the selected limit; the graph itself does not resize when switching between Von Mises and Tresca.</span>
+        <b>Normalized yield axes</b>
+        <span className="copy">Both yield surfaces plot on fixed σH/S and σL/S coordinates; dashed inner envelopes reflect the selected utilization limit factor.</span>
       </div>
       <div className="table route-table">
         {combinedRouteRows(state, m).map(row => <div key={row.label}><span>{row.label}</span><b>{row.value}</b></div>)}

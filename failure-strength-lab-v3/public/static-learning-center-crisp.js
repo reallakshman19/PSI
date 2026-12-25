@@ -6,58 +6,58 @@
   window.STATIC_CRISP_LEARNING_ENABLED = true;
 
   var VERSION = 'static-single-owner-v5';
-  var TITLE = 'Tab 1 · Static Engineering Key Points';
-  var SUBTITLE = 'Behavior only: identify load source and B31.3 route before acceptance judgment.';
+  var TITLE = 'Static Mechanics — Engineering Basis';
+  var SUBTITLE = 'Uniaxial σ–ε response; classify piping loads under ASME B31.3 before compliance checks.';
 
   var CARDS = [
     {
       cls: 'formula',
-      title: 'Formula boundary',
-      route: 'direct axial only',
+      title: 'Formula Scope',
+      route: 'uniaxial σ = F/A',
       points: [
-        'σ = F/A explains direct axial stress only.',
-        'Pipe checks also need pressure design, bending M/Z, SIFs, supports, nozzles, and displacement range.',
-        'Do not read visible yield or necking as B31.3 acceptance.'
+        'σ = F/A represents direct uniaxial stress only.',
+        'Piping evaluation also requires pressure wall sizing, bending (M/Z), B31J SIFs, support reactions, and expansion range.',
+        'Visible yielding or necking does not represent a B31.3 code allowable check.'
       ]
     },
     {
       cls: 'concept',
-      title: 'Concept',
+      title: 'Mechanics',
       route: 'material behavior',
       points: [
-        'Elastic strain recovers; yield creates permanent strain.',
-        'Ductile metal may plastically deform and neck before rupture.',
-        'Brittle fracture may occur with little visible deformation.'
+        'Elastic strain recovers upon unloading; yield initiates permanent plastic strain.',
+        'Ductile metals strain-harden and neck prior to rupture.',
+        'Brittle materials fracture rapidly from flaws with minimal plastic warning.'
       ]
     },
     {
       cls: 'piping',
-      title: 'Piping',
-      route: 'load path first',
+      title: 'Piping Application',
+      route: 'load path',
       points: [
-        'Static sources include weight, contents, pressure, support reactions, steady nozzle loads, and held displacements.',
-        'Hotspots are bends, tees, branches, reducers, welded attachments, supports, restraints, and nozzles.',
-        'Separate pressure containment from sustained bending, occasional events, and displacement stress range.'
+        'Static piping loads include dead weight, fluid contents, internal pressure, steady nozzle loads, and restrained thermal anchor forces.',
+        'High-stress locations include elbows, tees, branch connections, reducers, trunnions, and equipment nozzles.',
+        'Evaluate pressure containment separately from sustained bending, occasional loads, and displacement range.'
       ]
     },
     {
       cls: 'b313',
-      title: 'B31.3 map',
-      route: 'route before equation',
+      title: 'ASME B31.3 Basis',
+      route: 'stress categories',
       points: [
-        'Pressure → 304; sustained force/weight → 302.3.5; occasional event → 302.3.6.',
-        'Thermal, settlement, and equipment movement → 319 flexibility / displacement-stress-range logic.',
-        'Supports/materials/allowables → 321, 323, Appendix A; verify licensed edition and owner criteria.'
+        'Pressure containment → para. 304; sustained loads (SL) → para. 302.3.5; occasional loads (SOL) → para. 302.3.6.',
+        'Thermal, settlement, and equipment terminal growth → para. 319 flexibility & displacement stress range (SE).',
+        'Supports, materials, and allowables → para. 321, para. 323, and Appendix A per governing code edition.'
       ]
     },
     {
       cls: 'sources',
-      title: 'Sources',
-      route: 'authority hierarchy',
+      title: 'Standards & Basis',
+      route: 'governing codes',
       points: [
-        'Final authority: licensed ASME B31.3 project edition and project specifications.',
-        'Background only: strength-of-materials and practical pipe-stress references.',
-        'Interpretation aids such as Little P.Eng, WhatIsPiping, and vendor notes must be verified before project use.'
+        'Governing criteria: ASME B31.3 Process Piping (project edition) and Project Piping Specification.',
+        'Component flexibility & SIFs: ASME B31J (or Appendix D where specified by project basis).',
+        'Equipment nozzle limits: API 610, API 617, NEMA SM23, WRC-107/537, and vendor datasheets.'
       ]
     }
   ];
@@ -80,14 +80,14 @@
     var compact = {
       label: TITLE,
       subtitle: SUBTITLE,
-      route: 'compact key points',
+      route: 'code & mechanics',
       helpers: [[
-        'Formula boundary',
-        'direct axial only',
-        'σ = F/A explains direct axial stress only. Pipe checks also need pressure design, bending M/Z, SIFs, supports, nozzles, and displacement range.',
-        'Static sources include weight, contents, pressure, support reactions, steady nozzle loads, and held displacements. Separate pressure containment from sustained bending, occasional events, and displacement stress range.',
-        'Pressure → 304; sustained force/weight → 302.3.5; occasional event → 302.3.6; displacement/flexibility → 319; supports/materials/allowables → 321/323/Appendix A.',
-        'Licensed ASME B31.3 project edition and project specifications control final wording and equations.'
+        'Formula Scope',
+        'uniaxial σ = F/A',
+        'σ = F/A addresses direct uniaxial stress only; piping checks also require pressure wall sizing, bending (M/Z), B31J SIFs, supports, and expansion range.',
+        'Static piping loads include dead weight, contents, pressure, support reactions, steady nozzle loads, and anchor restraints.',
+        'Pressure → para. 304; sustained (SL) → para. 302.3.5; occasional (SOL) → para. 302.3.6; displacement (SE) → para. 319; supports/materials → para. 321/323/App. A.',
+        'ASME B31.3 Process Piping (governing project edition) and Project Piping Specifications.'
       ]]
     };
     try { if (typeof FALLBACK_LEARNING !== 'undefined') FALLBACK_LEARNING.Static = compact; } catch (e) {}
@@ -128,11 +128,11 @@
     subtitle.textContent = SUBTITLE;
 
     var route = panel.querySelector('.fallback-route');
-    if (route) route.textContent = 'compact key points';
+    if (route) route.textContent = 'code & mechanics';
     var openLabel = panel.querySelector('.open-label');
-    if (openLabel) openLabel.textContent = '▼ Open key points';
+    if (openLabel) openLabel.textContent = '▼ Expand engineering notes';
     var closeLabel = panel.querySelector('.close-label');
-    if (closeLabel) closeLabel.textContent = '▲ Collapse panel';
+    if (closeLabel) closeLabel.textContent = '▲ Collapse notes';
 
     if (alreadyStable) return;
 

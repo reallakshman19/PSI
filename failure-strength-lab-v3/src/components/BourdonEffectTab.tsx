@@ -28,7 +28,7 @@ function bendGeometryFactor(angle: BourdonState['bendAngle']) {
 }
 
 function pressureFlexibilityCue(state: BourdonState) {
-  // Teaching cue only: pressure activates the bend-opening response; bend angle scales visibility.
+  // Pressure activates bend-opening tendency; bend angle scales geometric response.
   const pressure = clamp(state.pressure / 100);
   return clamp(pressure * bendGeometryFactor(state.bendAngle), 0, 1);
 }
@@ -54,28 +54,28 @@ function bourdonSeverity(state: BourdonState) {
   if (reaction > 72) {
     return {
       color: COLORS.red,
-      badge: 'reaction review',
-      summary: 'Restrained pressure-straightening cue: review anchor, guide, stop, and nozzle reactions.'
+      badge: 'restraint reaction review',
+      summary: 'Restrained pressure straightening: check anchor, guide, line stop, and equipment nozzle loads.'
     };
   }
   if (reaction > 44) {
     return {
       color: COLORS.orange,
       badge: 'restraint-sensitive',
-      summary: 'Movement is being converted into support or equipment reaction; report with the operating case.'
+      summary: 'Bend opening is partially restrained, generating support or nozzle reactions in the operating pressure case.'
     };
   }
   if (state.endCondition === 'free') {
     return {
       color: COLORS.green,
-      badge: 'movement cue',
-      summary: 'Free end mainly shows displacement; pressure containment and combined stress remain separate checks.'
+      badge: 'free displacement',
+      summary: 'Unrestrained bend displaces freely; wall pressure containment (para. 304) remains a separate check.'
     };
   }
   return {
     color: COLORS.yellow,
-    badge: 'low reaction cue',
-    summary: 'Pressure-driven opening exists, but current restraint cue is modest in this teaching scale.'
+    badge: 'low restraint reaction',
+    summary: 'Pressure-induced bend opening is present with modest restraint reaction at this pressure level.'
   };
 }
 
@@ -83,30 +83,30 @@ function bourdonRouteRows(state: BourdonState) {
   const connected = state.endCondition !== 'free';
   return [
     {
-      label: 'Driver',
-      value: 'Internal pressure creates hoop/longitudinal stress and a bend-opening tendency in curved pipe.'
+      label: 'Physical driver',
+      value: 'Internal pressure creates hoop/longitudinal stress and an outward bend-opening moment on curved pipe.'
     },
     {
-      label: 'Not a load slider',
-      value: 'Opening is derived from pressure + bend curvature; do not add it again as an external force.'
+      label: 'Modeling rule',
+      value: 'Bourdon opening is pressure-driven; when enabled in piping analysis software (pressure stiffening/Bourdon option), do not double-count it as an external force.'
     },
     {
-      label: 'If free',
-      value: 'Report as movement cue plus pressure stress route; reaction is near zero in this concept model.'
+      label: 'Free end',
+      value: 'Produces operating end displacement with negligible reaction force.'
     },
     {
-      label: connected ? 'If restrained' : 'If connected',
+      label: connected ? 'Restrained end' : 'If connected',
       value: connected
-        ? 'Guides, stops, anchors, and equipment nozzles can convert the cue into reaction load.'
-        : 'If later guided/anchored, the same movement tendency becomes a reaction/nozzle-load problem.'
+        ? 'Guides, stops, anchors, and equipment nozzles resist bend straightening and carry reaction loads.'
+        : 'Connecting the elbow to stiff nozzles or anchors converts bend-opening tendency into equipment reaction loads.'
     },
     {
-      label: 'B31.3 map',
-      value: 'Pressure containment → 304; stress categories/load cases → 302.3.5/302.3.6/319 as applicable; supports → 321.'
+      label: 'ASME B31.3 basis',
+      value: 'Wall design → para. 304; sustained/occasional/flexibility → para. 302.3.5 / 302.3.6 / 319; supports → para. 321.'
     },
     {
-      label: 'Reporting boundary',
-      value: 'Use relevant code edition and Client criteria before evaluating/reporting pressure-straightening movements or reactions.'
+      label: 'Project basis',
+      value: 'Verify software pressure-extension/Bourdon settings, governing code edition, and equipment nozzle allowables.'
     }
   ];
 }
@@ -221,7 +221,7 @@ export function BourdonEffectSvg({ state }: { state: BourdonState }) {
 
     <g transform={`translate(${geometry.labelPos.x - 100} ${geometry.labelPos.y - 18})`}>
       <rect x="0" y="0" width="200" height="28" rx="14" fill="rgba(82,240,223,.10)" stroke="rgba(82,240,223,.28)" />
-      <text x="100" y="19" textAnchor="middle" fill={COLORS.cyan} fontSize="11" fontWeight="900">smooth pipe · pressure-derived cue</text>
+      <text x="100" y="19" textAnchor="middle" fill={COLORS.cyan} fontSize="11" fontWeight="900">pressure-driven bend opening</text>
     </g>
   </svg>;
 }
@@ -232,16 +232,16 @@ export function BourdonMechanismPanel({ state }: { state: BourdonState }) {
   const straightening = Math.round(pressure * (42 + derivedOpening * 58));
   return <div className="interp stress-readout">
     <span className="badge" style={{ color: COLORS.cyan }}>mechanism</span>
-    <h3 className="result-title">Pressure-derived bend opening</h3>
-    <p className="copy">A Bourdon pressure gauge uses a curved tube that tends to straighten when pressurized. In piping, use the same idea only as a pressure-derived bend-opening cue: pressure is the load source, bend curvature controls visibility, and restraint decides whether movement becomes reaction.</p>
+    <h3 className="result-title">Pressure-induced bend opening</h3>
+    <p className="copy">In a pressurized curved pipe (Bourdon effect), differential area between extrados and intrados generates an opening moment that tends to straighten the elbow. Internal pressure drives the effect, bend curvature scales the deflection, and end restraints determine displacement versus reaction load.</p>
     <div className="table">
-      <div><span>Pressure input</span><b>{pct(state.pressure)} · single driver</b></div>
-      <div><span>Bend geometry</span><b>{bendLabel(state.bendAngle)} · curvature scale factor {bendGeometryFactor(state.bendAngle).toFixed(2)}</b></div>
-      <div><span>Derived opening</span><b>{pct(derivedOpening * 100)} · pressure × bend curvature</b></div>
-      <div><span>Straightening cue</span><b>{straightening}% qualitative bend-opening tendency</b></div>
+      <div><span>Pressure input</span><b>{pct(state.pressure)} · primary driver</b></div>
+      <div><span>Bend geometry</span><b>{bendLabel(state.bendAngle)} · curvature factor {bendGeometryFactor(state.bendAngle).toFixed(2)}</b></div>
+      <div><span>Opening response</span><b>{pct(derivedOpening * 100)} · pressure × curvature</b></div>
+      <div><span>Straightening index</span><b>{straightening}% relative bend-opening tendency</b></div>
     </div>
     <div className="bucket" style={{ borderColor: 'rgba(82,240,223,.28)' }}>
-      <b>Engineering boundary</b><span className="copy">Do not report this as a separate force. Report pressure stress, operating movement, support/nozzle reactions, and combined stress using the relevant model, code edition, software setting, and Client criteria.</span>
+      <b>Modeling practice</b><span className="copy">Verify whether pressure-extension / Bourdon effects are active in your pipe stress model (CAESAR II / AutoPIPE); evaluate nozzle and support reactions per project specifications.</span>
     </div>
   </div>;
 }
@@ -249,12 +249,12 @@ export function BourdonMechanismPanel({ state }: { state: BourdonState }) {
 export function BourdonPipingRelevance({ state }: { state: BourdonState }) {
   const connected = state.endCondition !== 'free';
   return <div className="interp stress-readout">
-    <span className="badge" style={{ color: COLORS.orange }}>piping relevance</span>
-    <h3 className="result-title">Where pipe stress engineers care</h3>
-    <div className="card correct"><strong>1 · High-pressure bends and loops</strong><span className="copy">A pressurized elbow, loop, or return bend can try to open. The movement is usually small, but it matters more in high-pressure service, large flexible loops, and long connected systems.</span></div>
-    <div className="card correct"><strong>2 · Nozzle/support reactions</strong><span className="copy">If the bend is guided, stopped, anchored, or connected to equipment, the pressure-straightening cue can appear as guide load, anchor load, or equipment nozzle load.</span></div>
-    <div className="card correct"><strong>3 · Model discipline</strong><span className="copy">Separate pressure containment, pressure axial effects, bend-opening movement, thermal expansion, and external forces. Do not double-count Bourdon movement as a manual external load.</span></div>
-    <p className="fb">Current condition: {connected ? 'movement is restrained/connected, so reaction load is highlighted.' : 'free end moves, so displacement is visible but reaction is low.'}</p>
+    <span className="badge" style={{ color: COLORS.orange }}>piping application</span>
+    <h3 className="result-title">Engineering significance in piping systems</h3>
+    <div className="card correct"><strong>1 · High-pressure bends and expansion loops</strong><span className="copy">Pressurized elbows, offsets, and 180° return bends tend to uncurl slightly under internal pressure, becoming noticeable in high-pressure service and long flexible runs.</span></div>
+    <div className="card correct"><strong>2 · Nozzle and restraint reactions</strong><span className="copy">Where guides, stops, anchors, or rotating equipment nozzles constrain the elbow, bend straightening transfers directly into guide loads, anchor moments, and nozzle reactions.</span></div>
+    <div className="card correct"><strong>3 · Stress model consistency</strong><span className="copy">Keep hoop pressure design, axial pressure thrust, Bourdon opening, thermal expansion, and weight loads distinctly tracked without double-counting pressure effects.</span></div>
+    <p className="fb">Active boundary: {connected ? 'movement is restrained, transferring bend-opening tendency into reaction loads.' : 'free end allows unrestrained displacement with low reaction force.'}</p>
   </div>;
 }
 
@@ -265,15 +265,15 @@ export function BourdonReadout({ state }: { state: BourdonState }) {
   const status = bourdonSeverity(state);
   return <div className="interp stress-readout">
     <span className="badge" style={{ color: status.color }}>{status.badge}</span>
-    <h3 className="result-title">Bourdon effect route boundary</h3>
+    <h3 className="result-title">Bourdon response & code basis</h3>
     <p className="copy">{status.summary}</p>
     <div className="table">
-      <div><span>Pressure</span><b>{pct(state.pressure)} · drives pressure stress and bend opening</b></div>
-      <div><span>Derived opening</span><b>{pct(derivedOpening * 100)} · not a separate user input</b></div>
-      <div><span>Movement</span><b>{pct(movement)} · qualitative end displacement cue</b></div>
+      <div><span>Pressure</span><b>{pct(state.pressure)} · drives hoop stress & bend opening</b></div>
+      <div><span>Opening response</span><b>{pct(derivedOpening * 100)} · derived from P and bend angle</b></div>
+      <div><span>End displacement</span><b>{pct(movement)} · relative bend-end travel</b></div>
       <div><span>End condition</span><b>{conditionLabel(state.endCondition)}</b></div>
-      <div><span>Reaction risk</span><b style={{ color: status.color }}>{pct(reaction)} · {reaction > 70 ? 'review nozzle/support loads' : reaction > 35 ? 'check guide/anchor reactions' : 'mainly movement cue'}</b></div>
-      <div><span>Route link</span><b>Pressure stress → Combined tab; movement/reaction → flexibility/support/nozzle route.</b></div>
+      <div><span>Reaction demand</span><b style={{ color: status.color }}>{pct(reaction)} · {reaction > 70 ? 'review nozzle/anchor loads' : reaction > 35 ? 'check guide/stop loads' : 'mainly free displacement'}</b></div>
+      <div><span>Evaluation basis</span><b>Hoop check → Combined Stress; displacement/reaction → flexibility & nozzle check.</b></div>
     </div>
     <div className="table route-table">
       {bourdonRouteRows(state).map(row => <div key={row.label}><span>{row.label}</span><b>{row.value}</b></div>)}

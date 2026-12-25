@@ -47,9 +47,9 @@
       const title = block.querySelector('.bt span:first-child');
       if (!title) return;
       const titleText = String(title.textContent || '').trim();
-      if (titleText !== 'Dynamic restraint' && titleText !== 'Event restraint condition') return;
+      if (titleText !== 'Dynamic restraint' && titleText !== 'Occasional restraint condition') return;
 
-      setText(title, 'Event restraint condition');
+      setText(title, 'Occasional restraint condition');
 
       const tag = block.querySelector('.bt span:nth-child(2)');
       if (tag) {
@@ -74,18 +74,22 @@
     const tech = document.querySelector('.tech-text');
     if (!tech || !tech.textContent) return;
     const patched = tech.textContent
-      .replace('dynamic restraint free', 'event restraint Unrestrained')
-      .replace('dynamic restraint guided', 'event restraint Guided')
-      .replace('dynamic restraint restrained', 'event restraint Arrested');
+      .replace('event restraint free', 'event restraint Unrestrained')
+      .replace('event restraint guided', 'event restraint Guided')
+      .replace('event restraint restrained', 'event restraint Arrested');
     setText(tech, patched);
   }
 
   function addEventReactionOverlay(svg, state) {
     const old = svg.querySelector('[data-event-reaction-overlay="true"]');
+    if (!state) {
+      if (old) old.remove();
+      return;
+    }
+    if (old && old.getAttribute('data-overlay-state') === state) return;
     if (old) old.remove();
-    if (!state) return;
 
-    const g = makeSvg('g', { 'data-event-reaction-overlay': 'true', 'pointer-events': 'none' });
+    const g = makeSvg('g', { 'data-event-reaction-overlay': 'true', 'data-overlay-state': state, 'pointer-events': 'none' });
 
     // Left fixed anchor reaction: event force is drawn downward, so the reaction acting on the pipe is upward.
     g.appendChild(makeSvg('path', {
@@ -113,45 +117,22 @@
 
     if (state === 'guided') {
       g.appendChild(makeSvg('text', {
-        x: 410,
-        y: 250,
+        x: 458,
+        y: 238,
+        'text-anchor': 'end',
         fill: '#52f0df',
         'font-size': 10,
         'font-weight': 900,
-      }, 'guide reaction ↑ only after gap contact'));
-      g.appendChild(makeSvg('text', {
-        x: 320,
-        y: 326,
-        'text-anchor': 'middle',
-        fill: 'rgba(216,237,255,.78)',
-        'font-size': 10,
-        'font-weight': 800,
-      }, 'Reaction arrows act on the pipe and oppose the downward event load.'));
+      }, 'guide reaction ↑ after gap contact'));
     } else if (state === 'arrested') {
       g.appendChild(makeSvg('text', {
-        x: 418,
-        y: 216,
+        x: 446,
+        y: 212,
+        'text-anchor': 'end',
         fill: '#ff9e3a',
         'font-size': 10,
         'font-weight': 900,
       }, 'rigid stop reaction on pipe ↑'));
-      g.appendChild(makeSvg('text', {
-        x: 320,
-        y: 326,
-        'text-anchor': 'middle',
-        fill: 'rgba(216,237,255,.78)',
-        'font-size': 10,
-        'font-weight': 800,
-      }, 'Arrested: right stop carries dominant reaction; left fixed anchor still gives V↑ + M.'));
-    } else {
-      g.appendChild(makeSvg('text', {
-        x: 320,
-        y: 326,
-        'text-anchor': 'middle',
-        fill: 'rgba(216,237,255,.78)',
-        'font-size': 10,
-        'font-weight': 800,
-      }, 'Unrestrained right side: fixed left anchor provides upward shear reaction and moment.'));
     }
 
     svg.appendChild(g);
@@ -171,30 +152,35 @@
           setText(text, 'after gap closure: right guide reaction ↑ shares load with left anchor');
         }
         if (text.textContent === 'ARRESTED: right rigid stop takes dominant lateral reaction; left anchor still reacts') {
-          setText(text, 'ARRESTED: right stop reaction ↑ dominates; left fixed anchor still gives V↑ + M');
+          setText(text, 'ARRESTED: right rigid stop carries dominant lateral reaction; left anchor gives V↑ + M');
         }
       });
     });
   }
 
-  function patchLoadsEventUi() {
-    patchEventRestraintBlock();
-    patchTechnicalBar();
-    patchEventReactionSvgs();
-  }
-
-  let queued = false;
-  function schedulePatch() {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      patchLoadsEventUi();
-    });
-  }
-
   const root = document.getElementById('root') || document.body;
   const observer = new MutationObserver(schedulePatch);
+
+  let isPatching = false;
+  function patchLoadsEventUi() {
+    if (isPatching) return;
+    isPatching = true;
+    observer.disconnect();
+    try {
+      patchEventRestraintBlock();
+      patchTechnicalBar();
+      patchEventReactionSvgs();
+    } finally {
+      observer.takeRecords();
+      observer.observe(root, { childList: true, subtree: true });
+      isPatching = false;
+    }
+  }
+
+  function schedulePatch() {
+    patchLoadsEventUi();
+  }
+
   observer.observe(root, { childList: true, subtree: true });
   window.addEventListener('load', patchLoadsEventUi);
   setTimeout(patchLoadsEventUi, 0);

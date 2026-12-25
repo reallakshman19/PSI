@@ -52,35 +52,35 @@ function pipeStressSummary(state: LabState): PipeStressSummary {
   const highTorsion = torsionOn && state.pipeTorsion >= 67;
 
   if (highHoop) return {
-    badge: 'pressure boundary cue',
+    badge: 'pressure design dominant',
     color: COLORS.yellow,
-    title: 'Hoop-pressure cue is dominant',
-    copy: 'High σθ points first to pressure-containment thinking: wall thickness, material allowable, temperature basis, corrosion allowance, and pressure design route.',
-    route: 'Route pressure containment separately from sustained span stress, occasional loads, and displacement stress range.'
+    title: 'Hoop pressure stress dominates',
+    copy: 'High σθ is governed by internal pressure design: minimum required wall thickness, allowable stress at design temperature, corrosion allowance, and joint efficiency.',
+    route: 'Evaluate pressure containment under ASME B31.3 para. 304 separately from sustained span bending, occasional loads, and displacement stress range.'
   };
 
   if (highBending) return {
-    badge: 'bending / ovalisation cue',
+    badge: 'bending / ovalisation dominant',
     color: COLORS.orange,
-    title: 'Longitudinal bending cue is dominant',
-    copy: 'Bending creates σL tension on one side and compression on the opposite side. The source decides whether it is sustained, occasional, or displacement-range behavior.',
-    route: 'Use M/Z and SIF/flexibility basis only after load source and component location are defined.'
+    title: 'Longitudinal bending dominates',
+    copy: 'Bending induces σL tension on one extreme fiber and compression on the opposite side. Its load source determines whether it is classified as sustained, occasional, or displacement range.',
+    route: 'Apply M/Z and component SIFs (B31J / App. D) after classifying the load case and fitting geometry.'
   };
 
   if (highTorsion) return {
-    badge: 'torsion detail cue',
+    badge: 'torsional shear dominant',
     color: COLORS.purple,
-    title: 'Torsional shear cue is dominant',
-    copy: 'τt is twisting shear around the pipe axis. It can come from eccentric loads, skewed restraints, compact branches, or equipment connections.',
-    route: 'Do not label torsion as hoop or longitudinal stress; combine and report per relevant code edition, Client criteria, and software basis.'
+    title: 'Torsional shear dominates',
+    copy: 'τt is twisting shear about the pipe centerline caused by eccentric moments, skewed guides/stops, branch offsets, or equipment terminal rotations.',
+    route: 'Combine torsional shear with longitudinal bending using the applicable code equation (e.g., B31.3 para. 319.4.4 / 302.3.5) per the project specification.'
   };
 
   return {
-    badge: 'component route map',
+    badge: 'cylindrical coordinates',
     color: COLORS.cyan,
-    title: pressureOn && bendingOn && torsionOn ? 'Combined pipe components are active' : 'Pipe component definition view',
-    copy: 'This tab separates hoop pressure stress, longitudinal membrane/bending stress, and torsional shear before any combined-stress or failure-theory judgment.',
-    route: 'Identify component, source, category, and local detail before evaluating/reporting any stress component.'
+    title: pressureOn && bendingOn && torsionOn ? 'Combined pipe stress components active' : 'Cylindrical pipe stress components',
+    copy: 'Separates circumferential hoop stress (σθ), longitudinal membrane/bending stress (σL), and torsional shear (τt) before combining them under code stress categories.',
+    route: 'Establish pipe-local axes, load driver, B31.3 category, and fitting SIF before performing code compliance checks.'
   };
 }
 
@@ -91,12 +91,12 @@ function pipeStressRouteRows(state: LabState) {
   const rows: Array<[string, string]> = [];
 
   if (pressureOn) {
-    rows.push(['σθ hoop', `${pct(state.pipeHoop)} · pressure containment / wall-thickness route`]);
-    rows.push(['σL membrane', `${pct(state.pipeAxial)} · closed-end pressure, axial force, or end-load route`]);
+    rows.push(['σθ hoop', `${pct(state.pipeHoop)} · internal pressure design (para. 304)`]);
+    rows.push(['σL membrane', `${pct(state.pipeAxial)} · closed-end pressure / axial force`]);
   }
-  if (bendingOn) rows.push(['M/Z bending', `${pct(state.pipeBending)} · longitudinal tension/compression; category depends on source`]);
-  if (torsionOn) rows.push(['τt torsion', `${pct(state.pipeTorsion)} · twisting shear; combine/report per project basis`]);
-  rows.push(['View', state.pipeStressView]);
+  if (bendingOn) rows.push(['M/Z bending', `${pct(state.pipeBending)} · extreme-fiber axial stress; category set by load source`]);
+  if (torsionOn) rows.push(['τt torsion', `${pct(state.pipeTorsion)} · torsional shear stress; combined per B31.3`]);
+  rows.push(['Active view', state.pipeStressView]);
   return rows;
 }
 
@@ -182,7 +182,7 @@ export function PipeStressSectionSvg({ state }: { state: LabState }) {
   const innerRy = Math.max(20, ry - 28);
   const ruptureCue = pressureOn && hoop >= 72;
   const cx = 230;
-  const cy = 148;
+  const cy = 160;
   const torsionColor = torsion >= 67 ? COLORS.purple : COLORS.cyan;
 
   const legendItems: LegendItem[] = [];
@@ -195,7 +195,7 @@ export function PipeStressSectionSvg({ state }: { state: LabState }) {
     <rect x="14" y="18" width="432" height="296" rx="28" fill="rgba(255,255,255,.023)" stroke="rgba(190,220,255,.10)" />
     <path d="M55 84H405 M55 222H405 M115 50V268 M230 50V268 M345 50V268" stroke="rgba(216,237,255,.07)" />
     <text x="230" y="42" textAnchor="middle" className="label" fill={COLORS.cyan}>Pipe wall cross-section</text>
-    <text x="230" y="63" textAnchor="middle" className="muted">Hoop, ovalisation, and torsion are separate cues</text>
+    <text x="230" y="61" textAnchor="middle" className="muted">Hoop, ovalisation, and torsion response</text>
 
     <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="rgba(85,184,255,.14)" stroke="rgba(220,245,255,.88)" strokeWidth="4" />
     <ellipse cx={cx} cy={cy} rx={innerRx} ry={innerRy} fill="rgba(6,16,29,.88)" stroke="rgba(220,245,255,.42)" strokeWidth="2.2" />
@@ -204,7 +204,7 @@ export function PipeStressSectionSvg({ state }: { state: LabState }) {
     {pressureOn && <>
       <path d={`M${cx - rx - 20} ${cy} C${cx - rx - 8} ${cy - 22}, ${cx - rx - 8} ${cy + 22}, ${cx - rx - 20} ${cy}`} stroke={COLORS.blue} strokeWidth="2.6" fill="none" markerStart="url(#arrowStart)" markerEnd="url(#arrow)" />
       <path d={`M${cx + rx + 20} ${cy} C${cx + rx + 8} ${cy - 22}, ${cx + rx + 8} ${cy + 22}, ${cx + rx + 20} ${cy}`} stroke={COLORS.blue} strokeWidth="2.6" fill="none" markerStart="url(#arrowStart)" markerEnd="url(#arrow)" />
-      <path d={`M${cx} ${cy - ry - 20} C${cx - 24} ${cy - ry - 8}, ${cx + 24} ${cy - ry - 8}, ${cx} ${cy - ry - 20}`} stroke={COLORS.blue} strokeWidth="2.6" fill="none" markerEnd="url(#arrow)" />
+      <path d={`M${cx} ${cy - ry - 12} C${cx - 22} ${cy - ry - 3}, ${cx + 22} ${cy - ry - 3}, ${cx} ${cy - ry - 12}`} stroke={COLORS.blue} strokeWidth="2.6" fill="none" markerEnd="url(#arrow)" />
     </>}
 
     {bendingOn && <>
@@ -216,10 +216,10 @@ export function PipeStressSectionSvg({ state }: { state: LabState }) {
 
     {ruptureCue && <>
       <path className="crack glow" d={`M${cx + rx - 3} ${cy - ry + 7} C${cx + rx + 16} ${cy - 31}, ${cx + rx - 9} ${cy + 26}, ${cx + rx + 9} ${cy + ry - 9}`} />
-      <text x={cx + 2} y="91" textAnchor="middle" fill={COLORS.red} fontSize="11" fontWeight="900">high hoop cue: possible longitudinal split</text>
+      <text x={cx + 2} y="91" textAnchor="middle" fill={COLORS.red} fontSize="11" fontWeight="900">high hoop stress: longitudinal split risk</text>
     </>}
 
-    <PipeLegend items={legendItems} y={276} />
+    <PipeLegend items={legendItems} y={282} />
   </svg>;
 }
 
@@ -229,17 +229,17 @@ export function PipeStressReadout({ state }: { state: LabState }) {
 
   return <div className="interp stress-readout">
     <span className="badge" style={{ color: summary.color }}>{summary.badge}</span>
-    <h3 className="result-title">Pipe stress route map</h3>
+    <h3 className="result-title">Pipe stress classification</h3>
     <p className="copy">{summary.copy}</p>
     <div className="table">
       {rows.map(([label, value]) => <div key={label}><span>{label}</span><b>{value}</b></div>)}
     </div>
     <div className="bucket" style={{ borderColor: 'rgba(82,240,223,.28)' }}>
-      <b>Coordinate systems are separate</b>
-      <span className="copy">Generic σx/σy/τxy stays in the stress-point tab. This pipe tab uses σθ hoop, σL longitudinal/membrane or bending, σr radial concept, and τt torsional shear. Do not report a component until local pipe axes and load source are clear.</span>
+      <b>Coordinate system distinction</b>
+      <span className="copy">Cylindrical pipe axes use σθ (hoop), σL (axial/longitudinal), σr (radial), and τt (torsional shear) rather than generic Cartesian σx/σy. Always establish local axes and load source before combining stresses.</span>
     </div>
     <div className="bucket" style={{ borderColor: 'rgba(255,215,91,.28)' }}>
-      <b>Route before equation</b>
+      <b>Classification before equation</b>
       <span className="copy">{summary.route}</span>
     </div>
   </div>;
@@ -249,13 +249,13 @@ export function PipeStressNote({ state }: { state: LabState }) {
   const rupture = activePressure(state) && state.pipeHoop >= 72;
   const oval = activeBending(state) && state.pipeBending >= 38;
   return <div className="interp stress-readout">
-    <span className="badge" style={{ color: COLORS.yellow }}>concept boundary</span>
-    <h3 className="result-title">Pipe component boundaries before code check</h3>
-    <div className="card correct"><strong>Hoop stress σθ</strong><span className="copy">Circumferential membrane stress caused mainly by pressure. Treat pressure containment as wall-thickness / rating / material basis, not support-span tuning.</span></div>
-    <div className="card correct"><strong>Longitudinal stress σL</strong><span className="copy">Includes pressure/end-load membrane, direct axial force, and bending M/Z. Source decides sustained, occasional, or displacement/flexibility route.</span></div>
-    <div className="card correct"><strong>Bending and ovalisation</strong><span className="copy">Bending creates longitudinal tension and compression across the section. Ovalisation is a local cross-section cue, not hoop pressure by itself.</span></div>
-    <div className="card correct"><strong>Torsion shear τt</strong><span className="copy">Twisting shear around the pipe axis. Do not label it as pressure rupture or ordinary longitudinal membrane stress.</span></div>
-    <div className="card correct"><strong>B31.3 route map</strong><span className="copy">Pressure → 304 family; sustained force/weight → 302.3.5; occasional event → 302.3.6; displacement/flexibility → 319; supports/materials/allowables → 321/323/Appendix A. Use relevant code edition and Client criteria before evaluating/reporting any stress components.</span></div>
-    <p className="fb">Current emphasis: {rupture ? 'high hoop-pressure rupture cue is active.' : oval ? 'bending ovalisation cue is active.' : 'component definition; no combined-stress acceptance calculation yet.'}</p>
+    <span className="badge" style={{ color: COLORS.yellow }}>code basis</span>
+    <h3 className="result-title">Pipe stress components & B31.3 scope</h3>
+    <div className="card correct"><strong>Hoop stress σθ</strong><span className="copy">Circumferential membrane stress driven by internal pressure; governed by wall thickness, corrosion allowance, and material allowable stress rather than support spacing.</span></div>
+    <div className="card correct"><strong>Longitudinal stress σL</strong><span className="copy">Combines pressure axial tension, direct axial force, and bending (M/Z); load origin determines sustained, occasional, or expansion classification.</span></div>
+    <div className="card correct"><strong>Bending and ovalization</strong><span className="copy">Bending produces tensile/compressive longitudinal stress across the cross-section; elbow or thin-wall cross-sectional ovalization increases flexibility and local bending stresses.</span></div>
+    <div className="card correct"><strong>Torsional shear τt</strong><span className="copy">Shear stress from twisting torque about the pipe centerline; distinct from hoop burst stress and axial membrane tension.</span></div>
+    <div className="card correct"><strong>ASME B31.3 mapping</strong><span className="copy">Pressure design → para. 304; sustained → para. 302.3.5; occasional → para. 302.3.6; flexibility & displacement range → para. 319; supports & materials → para. 321 / 323 / App. A. Apply project specification and governing code edition.</span></div>
+    <p className="fb">Active emphasis: {rupture ? 'high hoop pressure stress (longitudinal split mode).' : oval ? 'bending ovalization active.' : 'component stress state prior to code combination.'}</p>
   </div>;
 }

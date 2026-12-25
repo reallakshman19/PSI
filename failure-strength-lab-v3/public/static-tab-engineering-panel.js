@@ -2,13 +2,13 @@
   var layerKey = 'failureStrengthLab.staticTeachingLayer';
   var collapsedKey = 'failureStrengthLab.staticEngineeringCollapsed';
   var content = {
-    title: 'Static boundary: material response ≠ pipe-code check',
-    intro: 'Learn material behavior first; route the pipe problem later by load source and stress category.',
-    concept: 'Elastic returns after unload. Yield means permanent strain. Ductile metals can plastically deform and neck; brittle failure may give little warning.',
-    piping: 'F/A is direct axial stress only. Real pipe review also needs pressure containment, hoop/longitudinal stress, bending M/Z, supports, nozzles, branches, and local details.',
-    b313: 'Route first: pressure → 304; sustained weight/force → 302.3.5; occasional event → 302.3.6; displacement/flexibility → 319; supports/materials → 321/323/App. A.',
-    sources: 'Licensed ASME B31.3 and project specs govern. Strength-of-materials and practical pipe-stress notes are teaching references only.',
-    formula: 'Direct axial only. Do not read the static picture as B31.3 acceptance or as a complete stress report.'
+    title: 'Static material behavior vs. ASME B31.3 piping evaluation',
+    intro: 'Evaluate uniaxial material response first; assign piping loads to B31.3 categories by physical driver.',
+    concept: 'Elastic strain recovers upon unloading; yielding introduces permanent plastic strain. Ductile metals deform plastically and neck prior to rupture, whereas brittle failure propagates with minimal warning.',
+    piping: 'σ = F/A addresses direct axial stress only. Piping engineering also requires internal pressure thickness sizing, bending stress (M/Z), B31J SIFs, support span checks, and nozzle load evaluation.',
+    b313: 'ASME B31.3 basis: pressure containment → para. 304; sustained loads → para. 302.3.5; occasional loads → para. 302.3.6; thermal flexibility → para. 319; supports & materials → para. 321 / 323 / App. A.',
+    sources: 'ASME B31.3 Process Piping (governing project edition), ASME B31J, and Project Piping Specifications.',
+    formula: 'Uniaxial axial stress only; not a complete ASME B31.3 pressure or flexibility compliance check.'
   };
 
   function activeLabel() {
@@ -47,7 +47,7 @@
     var toggle = panel.querySelector('.static-engineering-toggle');
     if (toggle) {
       toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      toggle.textContent = collapsed ? 'Show key points' : 'Hide key points';
+      toggle.textContent = collapsed ? 'Show notes' : 'Hide notes';
     }
     if (persist) {
       try { localStorage.setItem(collapsedKey, collapsed ? 'true' : 'false'); } catch (e) {}
@@ -92,7 +92,7 @@
     var head = document.createElement('div');
     head.className = 'static-engineering-head';
     var headText = document.createElement('div');
-    addText(headText, 'div', 'static-engineering-kicker', 'Engineering boundary');
+    addText(headText, 'div', 'static-engineering-kicker', 'Analysis scope');
     addText(headText, 'div', 'static-engineering-title', content.title);
     addText(headText, 'div', 'static-engineering-copy', content.intro);
     head.appendChild(headText);
@@ -100,8 +100,8 @@
     var switcher = document.createElement('div');
     switcher.className = 'static-mode-switch';
     switcher.setAttribute('role', 'group');
-    switcher.setAttribute('aria-label', 'Static teaching layer');
-    [['beginner', 'Beginner'], ['engineer', 'Engineer'], ['code', 'Code map']].forEach(function (item) {
+    switcher.setAttribute('aria-label', 'Static detail level');
+    [['beginner', 'Mechanics'], ['engineer', 'Piping'], ['code', 'B31.3 Basis']].forEach(function (item) {
       var button = document.createElement('button');
       button.type = 'button';
       button.setAttribute('data-layer', item[0]);
@@ -139,7 +139,7 @@
     if (!titleRow) return;
 
     var paragraph = titleRow.querySelector('p');
-    var next = 'Material behavior first; B31.3 acceptance later by pressure, sustained, occasional, and displacement/flexibility routes.';
+    var next = 'Uniaxial σ–ε material behavior; ASME B31.3 compliance evaluates pressure, sustained, occasional, and displacement categories separately.';
     if (paragraph && paragraph.textContent !== next) paragraph.textContent = next;
 
     if (!existing) {

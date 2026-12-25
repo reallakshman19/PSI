@@ -139,14 +139,14 @@ function FatigueHotspotZoom({ state, status }: LocalProps) {
   const crackTipY = 95 + crackDepth;
   const crackTipX = state.notchEnabled ? 196 + severity * 30 : 196;
   const halo = 24 + severity * 66;
-  const point = rangeRatio > 1 ? 'above conceptual S-N boundary' : rangeRatio > 0.82 ? 'near conceptual S-N boundary' : 'below conceptual S-N boundary';
+  const point = rangeRatio > 1 ? 'above S-N screening limit' : rangeRatio > 0.82 ? 'near S-N screening limit' : 'below S-N screening limit';
   const beachMarks = state.notchEnabled ? Array.from({ length: 5 }, (_, i) => 28 + i * 18 + severity * i * 5) : [];
 
   return <LocalFrame label="Ductile metallic fatigue pipe-wall cross-section at weld toe / notch">
-    <text x="210" y="38" textAnchor="middle" className="muted">ductile metallic fatigue section: OD weld toe → crack growth through thickness</text>
+    <text x="210" y="38" textAnchor="middle" className="muted">ductile metallic fatigue section: OD weld toe → through-wall crack growth</text>
 
     <text x="72" y="80" className="muted">OD surface</text>
-    <text x="72" y="260" className="muted">ID / bore side</text>
+    <text x="72" y="270" className="muted">ID / bore side</text>
     <path d="M96 96 H328" stroke="rgba(216,231,242,.78)" strokeWidth="8" strokeLinecap="round" />
     <path d="M96 250 H328" stroke="rgba(6,16,29,.90)" strokeWidth="16" strokeLinecap="round" />
     <rect x="108" y="96" width="208" height="154" rx="18" fill="url(#localDuctile)" stroke="rgba(235,247,255,.72)" strokeWidth="3" />
@@ -170,7 +170,7 @@ function FatigueHotspotZoom({ state, status }: LocalProps) {
     </>}
     {!state.notchEnabled && <>
       <path d="M197 98 l-9 14" className="microCrackGhost" />
-      <text x="210" y="168" textAnchor="middle" className="muted">smooth detail: no visible crack in this teaching view</text>
+      <text x="210" y="168" textAnchor="middle" className="muted">smooth pipe wall: no weld-toe stress riser active</text>
     </>}
 
     <g transform="translate(58 285)">
@@ -180,8 +180,8 @@ function FatigueHotspotZoom({ state, status }: LocalProps) {
       <circle cx="296" cy="0" r="5" fill="#ff4b64" /><text x="306" y="4" className="muted" fontSize="11">final fracture</text>
     </g>
 
-    <text x="210" y="305" textAnchor="middle" className="caseLabel" fill={status.color}>{state.notchEnabled ? `ductile metal crack grows with Δσ and N: ${point}` : 'fatigue source reduced: no weld/notch hotspot selected'}</text>
-    <text x="210" y="320" textAnchor="middle" className="muted">brittle behavior stays concept-only: flaw size, ΔK, environment, KIC</text>
+    <text x="210" y="305" textAnchor="middle" className="caseLabel" fill={status.color}>{state.notchEnabled ? `ductile crack growth vs Δσ and N: ${point}` : 'smooth detail: no weld/notch stress riser active'}</text>
+    <text x="210" y="320" textAnchor="middle" className="muted">brittle fracture mechanics governed by flaw size, ΔK, environment, KIC</text>
   </LocalFrame>;
 }
 
